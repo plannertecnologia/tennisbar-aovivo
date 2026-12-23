@@ -1,9 +1,14 @@
 name: Descobrir Qlik
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      apps:
+        description: 'IDs dos apps, separados por virgula'
+        default: '03b931e0-5a65-4c65-ad86-f7e6b987f6f4'
 jobs:
   descobrir:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -14,4 +19,4 @@ jobs:
         env:
           QLIK_USER: ${{ secrets.QLIK_USER }}
           QLIK_PASS: ${{ secrets.QLIK_PASS }}
-          QLIK_APP: ${{ secrets.QLIK_APP }}
+          APPS: ${{ inputs.apps }}
