@@ -14,7 +14,16 @@ TENANT = 'https://talyx10.us.qlikcloud.com'
 APP = '2b6f59ba-8249-4098-b624-46aa8016bfaf'   # Vendas (V2) - Tennisbar
 USER, PASS = os.environ['QLIK_USER'], os.environ['QLIK_PASS']
 KEY = base64.b64decode(os.environ['LIVE_KEY'])
-DATA_PASS = os.environ['DATA_PASS'].encode()
+_dp = os.environ['DATA_PASS'].strip().strip('"').strip("'").strip()
+if ':' not in _dp: _dp = 'rodrigo.velame:' + _dp
+_u, _p = _dp.split(':', 1)
+DATA_PASS = (_u.strip().lower() + ':' + _p.strip()).encode()
+SALT = base64.b64decode('NGkNMZPQ8CxVNXNkKDznWg==')   # mesmo sal do app: quem ja entrou continua conectado
+_ck = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=SALT, iterations=250000).derive(DATA_PASS)
+try:
+    AESGCM(_ck).decrypt(base64.b64decode('2GvH2VhI0RXt/uMD'), base64.b64decode('+6VnGKe7Cjf7M+BF4sYR1G50qbmOHKrdYX3Dow=='), None)
+except Exception:
+    print('DATA_PASS errado: confira o segredo (usuario:senha do app). Nada foi publicado.'); sys.exit(1)
 SP = ZoneInfo('America/Sao_Paulo')
 EP = datetime.date(1899, 12, 30)
 ser = lambda d: (d - EP).days
@@ -237,8 +246,8 @@ out={'lk':base64.b64encode(KEY).decode(),'v':4,'src':SRC,'gens':G,'stores':store
  'num':{'mk':mks,'gr':grs,'rows':[[d,si,m,g,t,round(b[0],3),round(b[1],2),gi,ch] for (d,si,m,g,t,gi,ch),b in num.items()],'est':[[si,m,g,t,round(q,3),gi,ch] for (si,m,g,t,gi,ch),q in numE.items() if q]}}
 out['cota_q'] = cota_q
 raw = json.dumps(out, ensure_ascii=False, separators=(',', ':')).encode()
-gz = gzip.compress(raw, 9); salt = os.urandom(16); iv = os.urandom(12)
-key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=250000).derive(DATA_PASS)
+gz = gzip.compress(raw, 9); salt = SALT; iv = os.urandom(12)
+key = _ck
 ct = AESGCM(key).encrypt(iv, gz, None); B = lambda x: base64.b64encode(x).decode()
 json.dump({'v': 4, 'gz': 1, 'it': 250000, 'salt': B(salt), 'iv': B(iv), 'ct': B(ct)}, open('base.enc.json', 'w'))
 print('base.enc.json gravado:', len(out['rows']), 'linhas de venda,', len(out['stores']), 'lojas,', len(out['prods']), 'produtos')
