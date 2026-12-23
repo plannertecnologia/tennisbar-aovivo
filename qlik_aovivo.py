@@ -1,16 +1,22 @@
-# Robo Tennisbar Ao Vivo (nuvem): entra no Qlik com o usuario do robo, le o app
-# "Flash de vendas Tennisbar" (venda de hoje por loja e hora), criptografa e grava live.enc.json.
-# Nao imprime valores no log (repositorio publico). Roda no GitHub Actions (aovivo.yml).
-import os, re, sys, json, gzip, hmac, hashlib, base64, asyncio, datetime as D
-from zoneinfo import ZoneInfo
-from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
-from cryptography.hazmat.primitives import padding
+# Lista os apps que o usuario do robo enxerga e, para os apps pedidos, a ESTRUTURA
+# (tabelas, campos, medidas mestre e o periodo das datas). Nao imprime valores de venda/estoque.
+import os, sys, json, asyncio
 from playwright.async_api import async_playwright
-
 TENANT = 'https://talyx10.us.qlikcloud.com'
-USER, PASS, APP = os.environ['QLIK_USER'], os.environ['QLIK_PASS'], os.environ['QLIK_APP'].strip()
-KEY = base64.b64decode(os.environ['LIVE_KEY'])
-SP = ZoneInfo('America/Sao_Paulo')
+USER, PASS = os.environ['QLIK_USER'], os.environ['QLIK_PASS']
+APPS = [a.strip() for a in os.environ.get('APPS', '').split(',') if a.strip()]
+
+LISTA = r"""
+async () => {
+  const out = []; let url = '/api/v1/items?resourceType=app&limit=100';
+  while (url && out.length < 500) {
+    const j = await (await fetch(url, {credentials: 'include'})).json();
+    for (const it of j.data || []) out.push([it.name, it.resourceId, (it.resourceAttributes || {}).lastReloadTime || it.updatedAt]);
+    url = j.links && j.links.next ? j.links.next.href.replace(/^https?:\/\/[^/]+/, '') : null;
+  }
+  return out;
+}
+"""
 
 JS = r"""
 async (APP) => {
@@ -24,27 +30,29 @@ async (APP) => {
   const od = await call(-1, 'OpenDoc', [APP]);
   if (od.error) return {erro: od.error};
   const h = od.result.qReturn.qHandle;
-  const reload = (await call(h, 'GetAppLayout', [])).result.qLayout.qLastReloadTime;
-  const o = await call(h, 'CreateSessionObject', [{qInfo: {qType: 'HC'}, qHyperCubeDef: {
-    qDimensions: [{qDef: {qFieldDefs: ['%DataCupomId']}}, {qDef: {qFieldDefs: ['NomeFilial']}}, {qDef: {qFieldDefs: ['%HoraCupomId']}}],
-    qMeasures: [
-      {qDef: {qDef: "Sum(VlrVenda)"}},
-      {qDef: {qDef: "Sum(QtdVenda)"}},
-      {qDef: {qDef: "Count({<TipoCupom={'Venda'}>} distinct [%FilialCupomId])"}}],
-    qSuppressZero: true,
-    qInitialDataFetch: [{qTop: 0, qLeft: 0, qWidth: 6, qHeight: 1600}]}}]);
-  const l = await call(o.result.qReturn.qHandle, 'GetLayout', []);
+  const lay = (await call(h, 'GetAppLayout', [])).result.qLayout;
+  const tk = await call(h, 'GetTablesAndKeys', [{qcx: 1000, qcy: 1000}, {qcx: 0, qcy: 0}, 30, true, false]);
+  const tabelas = (tk.result.qtr || []).map(t => ({tabela: t.qName, linhas: t.qNoOfRows, campos: t.qFields.map(f => f.qName)}));
+  const mo = await call(h, 'CreateSessionObject', [{qInfo: {qType: 'ML'}, qMeasureListDef: {qType: 'measure', qData: {t: '/qMetaDef/title', d: '/qMeasure/qDef'}}}]);
+  const ml = await call(mo.result.qReturn.qHandle, 'GetLayout', []);
+  const medidas = ((ml.result.qLayout.qMeasureList || {}).qItems || []).map(m => [m.qData.t, m.qData.d]);
+  const campos = [...new Set(tabelas.flatMap(t => t.campos))].filter(f => /data|dia|date|ano|mes|m[eê]s|periodo|semana/i.test(f)).slice(0, 25);
+  const datas = {};
+  for (const f of campos) {
+    const o = await call(h, 'CreateSessionObject', [{qInfo: {qType: 'HC'}, qHyperCubeDef: {qDimensions: [], qMeasures: [
+      {qDef: {qDef: `Min([${f}])`}}, {qDef: {qDef: `Max([${f}])`}}, {qDef: {qDef: `Count(distinct [${f}])`}}, {qDef: {qDef: `MinString([${f}])`}}, {qDef: {qDef: `MaxString([${f}])`}}],
+      qInitialDataFetch: [{qTop: 0, qLeft: 0, qWidth: 5, qHeight: 1}]}}]);
+    const l = await call(o.result.qReturn.qHandle, 'GetLayout', []);
+    try { const m = l.result.qLayout.qHyperCube.qDataPages[0].qMatrix[0]; datas[f] = m.map(c => c.qText); } catch (e) { datas[f] = 'erro'; }
+  }
   ws.close();
-  if (l.error) return {erro: l.error};
-  const hc = l.result.qLayout.qHyperCube;
-  return {reload, total: hc.qSize.qcy, linhas: (hc.qDataPages[0] || {qMatrix: []}).qMatrix.map(r => [r[0].qNum, r[0].qText, r[1].qText, r[2].qText, r[3].qNum, r[4].qNum, r[5].qNum])};
+  return {titulo: lay.qTitle, reload: lay.qLastReloadTime, tabelas, medidas, datas};
 }
 """
 
-async def ler():
+async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch()
-        pg = await b.new_page()
+        b = await p.chromium.launch(); pg = await b.new_page()
         await pg.goto(TENANT, wait_until='domcontentloaded')
         try:
             await pg.wait_for_selector('input[type=email], input[name=username], input[name=email]', timeout=45000)
@@ -55,60 +63,21 @@ async def ler():
             await pg.keyboard.press('Enter')
             await pg.wait_for_url(lambda u: 'talyx10.us.qlikcloud.com' in u and 'login' not in u, timeout=60000)
         except Exception:
-            print('FALHOU NO LOGIN. Endereco:', pg.url.split('?')[0])
-            print('Tela:', ' '.join((await pg.inner_text('body'))[:500].split()))
-            sys.exit(1)
-        res = await pg.evaluate(JS, APP)
+            print('FALHOU NO LOGIN:', pg.url.split('?')[0]); sys.exit(1)
+        print('login ok')
+        await pg.goto(TENANT + '/explore/spaces', wait_until='domcontentloaded')
+        print('\nAPPS QUE O USUARIO ENXERGA (nome | id | ultima recarga)')
+        for n, i, t in await pg.evaluate(LISTA): print(f'  {n} | {i} | {t}')
+        for app in APPS:
+            res = await pg.evaluate(JS, app)
+            print('\n' + '=' * 70)
+            if 'erro' in res: print('APP', app, 'ERRO', res['erro']); continue
+            print('APP', res['titulo'], '|', app, '| reload', res['reload'])
+            for t in res['tabelas']:
+                print(f"\nTABELA {t['tabela']} ({t['linhas']} linhas)\n  " + ' | '.join(t['campos']))
+            print('\nMEDIDAS MESTRE')
+            for t, d in res['medidas']: print(f'  {t} = {d}')
+            print('\nPERIODO DOS CAMPOS DE DATA (min | max | distintos | minTexto | maxTexto)')
+            for f, v in res['datas'].items(): print(f'  {f}: {v}')
         await b.close()
-        return res
-
-def main():
-    agora = D.datetime.now(SP)
-    res = asyncio.run(ler())
-    if 'erro' in res:
-        print('Erro no Qlik:', res['erro']); sys.exit(1)
-    rl = D.datetime.fromisoformat(res['reload'].replace('Z', '+00:00')).astimezone(SP)
-    print('login ok; ultimo reload do Qlik:', rl.strftime('%d/%m %H:%M'))
-    if rl.date() != agora.date():
-        print('O Qlik ainda nao recarregou hoje; nada a publicar.'); return
-    if res['total'] > len(res['linhas']):
-        print('ATENCAO: mais linhas do que o lido', res['total'])
-    hoje = agora.date()
-    validas = {hoje, hoje - D.timedelta(days=364), hoje.replace(year=hoje.year - 1)}
-    agg, fora, datas = {}, set(), set()
-    for dnum, dtxt, nome, hora, v, q, c in res['linhas']:
-        try: dia = D.date(1899, 12, 30) + D.timedelta(days=int(float(dnum if dnum == dnum else dtxt)))
-        except Exception: continue
-        datas.add(dia)
-        if dia not in validas: continue
-        m = re.match(r'^BAR (\d{2}) - ', nome or '')
-        if not m:
-            fora.add(nome); continue
-        try: h = int(float(hora))
-        except Exception: h = 0
-        k = (dia.isoformat(), 'BAR ' + m.group(1), h)
-        a = agg.setdefault(k, [0.0, 0.0, 0])
-        a[0] += v if v == v else 0; a[1] += q if q == q else 0; a[2] += int(c) if c == c else 0
-    print('datas no Flash:', sorted(d.strftime('%d/%m/%Y') for d in datas))
-    if hoje not in datas:
-        print('O Flash ainda nao tem venda de hoje.')
-    if fora: print('Filiais fora do padrao "BAR NN - " (ignoradas):', sorted(fora))
-    if not agg:
-        print('Nada de hoje nem do comparativo no Flash; nada a publicar.'); return
-    r = [[d, l, h, round(a[0], 2), round(a[1]), a[2]] for (d, l, h), a in sorted(agg.items())]
-    corpo = json.dumps(r, separators=(',', ':'))
-    sig = hashlib.sha1((corpo + rl.isoformat()).encode()).hexdigest()
-    if os.path.exists('live.sig') and open('live.sig').read().strip() == sig:
-        print('Sem mudanca desde a ultima publicacao.'); return
-    out = {'ts': rl.strftime('%Y-%m-%d %H:%M'), 'hoje': hoje.isoformat(), 'fonte': 'qlik', 'r': r}
-    gz = gzip.compress(json.dumps(out, separators=(',', ':')).encode())
-    iv = os.urandom(16)
-    pd = padding.PKCS7(128).padder(); pt = pd.update(gz) + pd.finalize()
-    en = Cipher(algorithms.AES(KEY[:32]), modes.CBC(iv)).encryptor(); ct = en.update(pt) + en.finalize()
-    mac = hmac.new(KEY[32:], iv + ct, hashlib.sha256).digest()
-    B = lambda x: base64.b64encode(x).decode()
-    json.dump({'v': 'L1', 'iv': B(iv), 'ct': B(ct), 'mac': B(mac)}, open('live.enc.json', 'w'))
-    open('live.sig', 'w').write(sig)
-    print(f'publicado: hoje com {len(set(x[1] for x in r if x[0]==hoje.isoformat()))} lojas, comparativo com {len(set(x[1] for x in r if x[0]!=hoje.isoformat()))} lojas; Qlik das {rl.strftime("%H:%M")}')
-
-main()
+asyncio.run(main())
