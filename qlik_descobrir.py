@@ -24,8 +24,42 @@ async (APP) => {
   const ml = await call(mo.result.qReturn.qHandle, 'GetLayout', []);
   const medidas = ((ml.result.qLayout.qMeasureList || {}).qItems || []).map(m => [m.qData.t, m.qData.d]);
   const reload = (await call(h, 'GetAppLayout', [])).result.qLayout.qLastReloadTime;
+  // valores distintos de campos de controle (sem valores de venda)
+  const cube = async (dims, meas, n) => {
+    const o = await call(h, 'CreateSessionObject', [{qInfo: {qType: 'HC'}, qHyperCubeDef: {
+      qDimensions: dims.map(d => ({qDef: {qFieldDefs: [d]}})),
+      qMeasures: meas.map(m => ({qDef: {qDef: m}})),
+      qInitialDataFetch: [{qTop: 0, qLeft: 0, qWidth: dims.length + meas.length, qHeight: n}]}}]);
+    const l = await call(o.result.qReturn.qHandle, 'GetLayout', []);
+    if (l.error) return [['ERRO ' + JSON.stringify(l.error)]];
+    const hc = l.result.qLayout.qHyperCube;
+    return [['(total de combinacoes: ' + hc.qSize.qcy + ')']].concat((hc.qDataPages[0] || {qMatrix: []}).qMatrix.map(r => r.map(c => c.qText)));
+  };
+  const valores = {};
+  for (const f of ['Periodo', 'Flag_Hoje', 'Flag_AteAgora', 'Flag_HoraCheia', 'TipoCupom', 'FlgTaxa', 'TaxaRef', 'FaixaValorVenda'])
+    valores[f] = await cube([f], [], 50);
+  valores['%DataCupomId'] = await cube(['%DataCupomId'], ['Count(distinct %FilialId)'], 60);
+  valores['%HoraCupomId (10)'] = await cube(['%HoraCupomId'], [], 10);
+  valores['%HoraMinutoSegundo (5)'] = await cube(['%HoraMinutoSegundo'], [], 5);
+  valores['NomeFilial'] = await cube(['NomeFilial'], [], 100);
+  valores['LinhaProduto'] = await cube(['LinhaProduto'], [], 40);
+  valores['GrupoProduto'] = await cube(['GrupoProduto'], [], 40);
+  valores['%Linha'] = await cube(['%Linha'], [], 20);
+  const vars = {};
+  for (const v of ['vToday', 'vHoje', 'vAgora', 'vHora']) {
+    const r = await call(h, 'GetVariableByName', [v]);
+    if (r.result && r.result.qReturn && r.result.qReturn.qHandle) {
+      const p = await call(r.result.qReturn.qHandle, 'GetProperties', []);
+      vars[v] = p.result.qProp.qDefinition;
+    }
+  }
+  const fd = {};
+  for (const f of ['VlrMetaPro', 'VlrVendaLiquida', 'VlrMeta']) {
+    const r = await call(h, 'GetFieldDescription', [f]);
+    fd[f] = r.result ? {tabelas: r.result.qReturn.qSrcTables, distintos: r.result.qReturn.qCardinal} : 'nao existe';
+  }
   ws.close();
-  return {ultimo_reload: reload, tabelas, medidas};
+  return {ultimo_reload: reload, tabelas, medidas, valores, vars, fd};
 }
 """
 
@@ -58,6 +92,11 @@ async def main():
         print('\nMEDIDAS MESTRE')
         for t, d in res['medidas']:
             print(f'  {t} = {d}')
+        print('\nVARIAVEIS', json.dumps(res['vars'], ensure_ascii=False))
+        print('CAMPOS DE META', json.dumps(res['fd'], ensure_ascii=False))
+        for f, rows in res['valores'].items():
+            print(f'\nVALORES {f}')
+            for r in rows: print('  ' + ' | '.join(r))
         await b.close()
 
 asyncio.run(main())
