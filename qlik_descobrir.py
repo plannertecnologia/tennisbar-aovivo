@@ -36,7 +36,7 @@ async (APP) => {
   const mo = await call(h, 'CreateSessionObject', [{qInfo: {qType: 'ML'}, qMeasureListDef: {qType: 'measure', qData: {t: '/qMetaDef/title', d: '/qMeasure/qDef'}}}]);
   const ml = await call(mo.result.qReturn.qHandle, 'GetLayout', []);
   const medidas = ((ml.result.qLayout.qMeasureList || {}).qItems || []).map(m => [m.qData.t, m.qData.d]);
-  const campos = [...new Set(tabelas.flatMap(t => t.campos))].filter(f => /data|dia|date|ano|mes|m[eê]s|periodo|semana/i.test(f)).slice(0, 25);
+  const campos = [...new Set(tabelas.flatMap(t => t.campos))].filter(f => /(^|_|%)(data|date|dia|ano|mes|anomes|periodo|semana)/i.test(f) && !/^(%?)(vlr|qtd|valor|preco|custo)/i.test(f) && !/dias|vlr|qtd|valor|preco|custo/i.test(f)).slice(0, 25);
   const datas = {};
   for (const f of campos) {
     const o = await call(h, 'CreateSessionObject', [{qInfo: {qType: 'HC'}, qHyperCubeDef: {qDimensions: [], qMeasures: [
