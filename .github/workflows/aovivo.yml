@@ -1,8 +1,9 @@
+
 name: Ao vivo Qlik
 on:
   schedule:
-    - cron: '*/15 11-23 * * *'
-    - cron: '*/15 0-1 * * *'
+    - cron: '*/5 11-23 * * *'
+    - cron: '*/5 0-1 * * *'
   workflow_dispatch:
 permissions:
   contents: write
