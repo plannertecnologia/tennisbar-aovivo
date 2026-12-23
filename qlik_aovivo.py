@@ -28,8 +28,8 @@ async (APP) => {
   const o = await call(h, 'CreateSessionObject', [{qInfo: {qType: 'HC'}, qHyperCubeDef: {
     qDimensions: [{qDef: {qFieldDefs: ['%DataCupomId']}}, {qDef: {qFieldDefs: ['NomeFilial']}}, {qDef: {qFieldDefs: ['%HoraCupomId']}}],
     qMeasures: [
-      {qDef: {qDef: "Sum(VlrVenda)"}},
-      {qDef: {qDef: "Sum(QtdVenda)"}},
+      {qDef: {qDef: "Sum({<TipoCupom={'Venda'}>} VlrVenda)"}},
+      {qDef: {qDef: "Sum({<TipoCupom={'Venda'}>} QtdVenda)"}},
       {qDef: {qDef: "Count({<TipoCupom={'Venda'}>} distinct [%FilialCupomId])"}}],
     qSuppressZero: true,
     qInitialDataFetch: [{qTop: 0, qLeft: 0, qWidth: 6, qHeight: 1600}]}}]);

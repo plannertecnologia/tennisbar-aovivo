@@ -67,14 +67,15 @@ async ([APP, FILTRO]) => {
     return {n: N, rows: out};
   };
   const S = `{<${FILTRO}>}`;
+  const SV = `{<${FILTRO}, TipoCupom={'Venda'}>}`;   // venda bruta (sem trocas), igual ao relatorio da diretoria
   const venda = await cube(['data_cupom_id', 'Filial', 'CodProduto', 'cod_nome_cor', 'Tamanho'],
-    [`Sum(${S} VlrVendaLiquida)`, `Sum(${S} QtdVendaLiquida)`, `Sum(${S} (VlrVendaLiquida - VlrCustoMercadoriaVendida))`]);
+    [`Sum(${SV} VlrVendaLiquida)`, `Sum(${SV} QtdVendaLiquida)`, `Sum(${SV} (VlrVendaLiquida - VlrCustoMercadoriaVendida))`]);
   const est = await cube(['Filial', 'CodProduto', 'cod_nome_cor', 'Tamanho'],
     ['Sum({<AnoCupom=,MesCupom=,SemanaCupom=,DiaCupom=,DataCupom=,data_cupom_id=>} QtdEstoqueAtual)']);
   const meta = await cube(['data_cupom_id', 'Filial'], [`Sum(${S} VlrMetaMes)`]);
-  const prod = await cube(['CodProduto', 'Produto', 'TipoProduto', 'GrupoProduto', 'SexoTipoProduto', 'GriffeProduto', 'RefFabricanteProduto'], ['Count(produto_id)']);
-  const cor = await cube(['cod_nome_cor', 'Cor'], ['Count(cor_id)']);
-  const reg = await cube(['Filial', 'Regional'], ['Count(filial_id)']);
+  const prod = await cube(['CodProduto', 'Produto', 'TipoProduto', 'GrupoProduto', 'SexoTipoProduto', 'GriffeProduto', 'RefFabricanteProduto'], ['1'], {qSuppressZero: false});
+  const cor = await cube(['cod_nome_cor', 'Cor'], ['1'], {qSuppressZero: false});
+  const reg = await cube(['Filial', 'Regional'], ['1'], {qSuppressZero: false});
   ws.close();
   return {reload, venda, est, meta, prod, cor, reg};
 }
