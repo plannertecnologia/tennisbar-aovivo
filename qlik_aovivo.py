@@ -98,9 +98,7 @@ def main():
     r = [[d, l, h, round(a[0], 2), round(a[1]), a[2]] for (d, l, h), a in sorted(agg.items())]
     corpo = json.dumps(r, separators=(',', ':'))
     sig = hashlib.sha1((corpo + rl.isoformat()).encode()).hexdigest()
-    if os.path.exists('live.sig') and open('live.sig').read().strip() == sig:
-        print('Sem mudanca desde a ultima publicacao.'); return
-    out = {'ts': rl.strftime('%Y-%m-%d %H:%M'), 'hoje': hoje.isoformat(), 'fonte': 'qlik', 'r': r}
+    out = {'ts': rl.strftime('%Y-%m-%d %H:%M'), 'pub': agora.strftime('%Y-%m-%d %H:%M:%S'), 'hoje': hoje.isoformat(), 'fonte': 'qlik', 'r': r}
     gz = gzip.compress(json.dumps(out, separators=(',', ':')).encode())
     iv = os.urandom(16)
     pd = padding.PKCS7(128).padder(); pt = pd.update(gz) + pd.finalize()
