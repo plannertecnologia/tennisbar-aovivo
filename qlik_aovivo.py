@@ -26,18 +26,18 @@ async (APP) => {
   const h = od.result.qReturn.qHandle;
   const reload = (await call(h, 'GetAppLayout', [])).result.qLayout.qLastReloadTime;
   const o = await call(h, 'CreateSessionObject', [{qInfo: {qType: 'HC'}, qHyperCubeDef: {
-    qDimensions: [{qDef: {qFieldDefs: ['NomeFilial']}}, {qDef: {qFieldDefs: ['%HoraCupomId']}}],
+    qDimensions: [{qDef: {qFieldDefs: ['%DataCupomId']}}, {qDef: {qFieldDefs: ['NomeFilial']}}, {qDef: {qFieldDefs: ['%HoraCupomId']}}],
     qMeasures: [
-      {qDef: {qDef: "Sum({<Flag_Hoje={1}>} VlrVenda)"}},
-      {qDef: {qDef: "Sum({<Flag_Hoje={1}>} QtdVenda)"}},
-      {qDef: {qDef: "Count({<Flag_Hoje={1}, TipoCupom={'Venda'}>} distinct [%FilialCupomId])"}}],
+      {qDef: {qDef: "Sum(VlrVenda)"}},
+      {qDef: {qDef: "Sum(QtdVenda)"}},
+      {qDef: {qDef: "Count({<TipoCupom={'Venda'}>} distinct [%FilialCupomId])"}}],
     qSuppressZero: true,
-    qInitialDataFetch: [{qTop: 0, qLeft: 0, qWidth: 5, qHeight: 1900}]}}]);
+    qInitialDataFetch: [{qTop: 0, qLeft: 0, qWidth: 6, qHeight: 1600}]}}]);
   const l = await call(o.result.qReturn.qHandle, 'GetLayout', []);
   ws.close();
   if (l.error) return {erro: l.error};
   const hc = l.result.qLayout.qHyperCube;
-  return {reload, total: hc.qSize.qcy, linhas: (hc.qDataPages[0] || {qMatrix: []}).qMatrix.map(r => [r[0].qText, r[1].qText, r[2].qNum, r[3].qNum, r[4].qNum])};
+  return {reload, total: hc.qSize.qcy, linhas: (hc.qDataPages[0] || {qMatrix: []}).qMatrix.map(r => [r[0].qNum, r[0].qText, r[1].qText, r[2].qText, r[3].qNum, r[4].qNum, r[5].qNum])};
 }
 """
 
@@ -73,26 +73,34 @@ def main():
         print('O Qlik ainda nao recarregou hoje; nada a publicar.'); return
     if res['total'] > len(res['linhas']):
         print('ATENCAO: mais linhas do que o lido', res['total'])
-    hoje = agora.date().isoformat()
-    agg, fora = {}, set()
-    for nome, hora, v, q, c in res['linhas']:
+    hoje = agora.date()
+    validas = {hoje, hoje - D.timedelta(days=364), hoje.replace(year=hoje.year - 1)}
+    agg, fora, datas = {}, set(), set()
+    for dnum, dtxt, nome, hora, v, q, c in res['linhas']:
+        try: dia = D.date(1899, 12, 30) + D.timedelta(days=int(float(dnum if dnum == dnum else dtxt)))
+        except Exception: continue
+        datas.add(dia)
+        if dia not in validas: continue
         m = re.match(r'^BAR (\d{2}) - ', nome or '')
         if not m:
             fora.add(nome); continue
         try: h = int(float(hora))
         except Exception: h = 0
-        k = ('BAR ' + m.group(1), h)
+        k = (dia.isoformat(), 'BAR ' + m.group(1), h)
         a = agg.setdefault(k, [0.0, 0.0, 0])
         a[0] += v if v == v else 0; a[1] += q if q == q else 0; a[2] += int(c) if c == c else 0
+    print('datas no Flash:', sorted(d.strftime('%d/%m/%Y') for d in datas))
+    if hoje not in datas:
+        print('O Flash ainda nao tem venda de hoje.')
     if fora: print('Filiais fora do padrao "BAR NN - " (ignoradas):', sorted(fora))
     if not agg:
-        print('Sem venda de hoje no Qlik ainda; nada a publicar.'); return
-    r = [[hoje, l, h, round(a[0], 2), round(a[1]), a[2]] for (l, h), a in sorted(agg.items())]
+        print('Nada de hoje nem do comparativo no Flash; nada a publicar.'); return
+    r = [[d, l, h, round(a[0], 2), round(a[1]), a[2]] for (d, l, h), a in sorted(agg.items())]
     corpo = json.dumps(r, separators=(',', ':'))
     sig = hashlib.sha1((corpo + rl.isoformat()).encode()).hexdigest()
     if os.path.exists('live.sig') and open('live.sig').read().strip() == sig:
         print('Sem mudanca desde a ultima publicacao.'); return
-    out = {'ts': rl.strftime('%Y-%m-%d %H:%M'), 'hoje': hoje, 'fonte': 'qlik', 'r': r}
+    out = {'ts': rl.strftime('%Y-%m-%d %H:%M'), 'hoje': hoje.isoformat(), 'fonte': 'qlik', 'r': r}
     gz = gzip.compress(json.dumps(out, separators=(',', ':')).encode())
     iv = os.urandom(16)
     pd = padding.PKCS7(128).padder(); pt = pd.update(gz) + pd.finalize()
@@ -101,6 +109,6 @@ def main():
     B = lambda x: base64.b64encode(x).decode()
     json.dump({'v': 'L1', 'iv': B(iv), 'ct': B(ct), 'mac': B(mac)}, open('live.enc.json', 'w'))
     open('live.sig', 'w').write(sig)
-    print(f'publicado: {len(set(x[1] for x in r))} lojas, dados do Qlik das {rl.strftime("%H:%M")}')
+    print(f'publicado: hoje com {len(set(x[1] for x in r if x[0]==hoje.isoformat()))} lojas, comparativo com {len(set(x[1] for x in r if x[0]!=hoje.isoformat()))} lojas; Qlik das {rl.strftime("%H:%M")}')
 
 main()
