@@ -95,6 +95,7 @@ button,select,input{font:inherit;color:inherit}
     <button class="tab on" data-v="lojas">Lojas</button>
     <button class="tab" data-v="vendas">Linhas</button>
     <button class="tab" data-v="reg">Regional</button>
+    <button class="tab" data-v="meta">Metas</button>
     <button class="tab" data-v="share">Share</button>
     <button class="tab" data-v="num">Numeração</button>
   </nav>
@@ -193,10 +194,25 @@ td.rk{color:var(--mut);font-size:14px;width:28px;text-align:center}
 .lv-upd{margin:0 8px 8px;padding:7px 10px;border-radius:10px;background:#eef1ff;color:#2a3170;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}.lv-upd:before{content:'';width:8px;height:8px;border-radius:50%;background:#21b36b;box-shadow:0 0 0 3px #21b36b33;flex:none}.lv-upd.velho:before{background:#e0a100;box-shadow:0 0 0 3px #e0a10033}
 .lv-warn{margin:0 8px 8px;padding:8px 10px;border-radius:10px;background:#fff4cc;color:#6b5200;font-size:13px;font-weight:600}
 </style>
+<style>
+.mk4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 8px 10px}
+.mkc{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.mkc small{font-size:12px;color:var(--mut);font-weight:700}
+.mkc b{font:800 24px/1.1 "Barlow Condensed",sans-serif}
+.mkc em{font-style:normal;font-size:13px;font-weight:700}
+.mkc.hl{border:1.5px solid var(--brand)}
+.mkc .ok,.mkc b.ok{color:var(--ok)}.mkc .warn,.mkc b.warn{color:#c99500}.mkc .bad,.mkc b.bad{color:var(--bad)}
+.proj b.g,td.g{color:var(--ok)} .proj b.r,td.r{color:var(--bad)}
+.mchart{margin:0 8px 12px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 8px 6px}
+.mchart svg{width:100%;height:auto;display:block}.mchart text{font:600 10px Barlow,sans-serif;fill:var(--mut)}
+.mleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mut);font-weight:600;padding:4px 4px 0}
+.mleg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.mleg i.dash{background:repeating-linear-gradient(90deg,var(--brand) 0 3px,transparent 3px 6px)}
+</style>
 <main id="view"></main>
 
 <style>
-.dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);background:var(--bg2);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(21,20,46,.08);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:6}
+.dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);background:var(--bg2);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(21,20,46,.08);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:6}
 .ib{background:none;border:0;color:var(--mut);display:grid;justify-items:center;gap:2px;font:700 11px Barlow,sans-serif;min-height:52px;cursor:pointer;border-radius:10px}
 .ib svg{width:26px;height:26px}
 .ib.on{color:var(--brand)}.ib.on svg{color:var(--brand)}
@@ -205,6 +221,7 @@ td.rk{color:var(--mut);font-size:14px;width:28px;text-align:center}
   <button class="ib on" data-v="lojas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v7h14v-7"/><path d="M10 20v-4h4v4"/></svg>Lojas</button>
   <button class="ib" data-v="vendas"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17c3 0 4-1 6-3l3-3c1 1 2 1.5 4 1.5 2.5 0 5 1.5 5 4.5H3z"/><rect x="3" y="18" width="18" height="2.5" rx="1"/></svg>Linhas</button>
   <button class="ib" data-v="reg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Regional</button>
+  <button class="ib" data-v="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>Metas</button>
   <button class="ib" data-v="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v9h9"/><path d="M21 12a9 9 0 1 1-9-9"/></svg>Share</button>
   <button class="ib" data-v="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V14M9 20V8M14 20V4M19 20V10"/></svg>Numeração</button>
   <button class="ib" id="ref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 0 0-14.6-4.4L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.6 4.4L20 16"/><path d="M20 21v-5h-5"/></svg>Atualizar</button>
@@ -325,7 +342,7 @@ function liveFrac(L){if(!LIVE)return 1;const hh=+LIVE.ts.slice(11,13),fr=+LIVE.t
 let _ag={};
 function agg(r,useF=true){const key=[r[0],r[1],useF,st.f.loja,st.f.cid,st.f.tip,st.f.reg,st.ex,st.sss,st.cal,st.mt,st.per==='vivo'&&LIVE?LIVE.pub||LIVE.ts:''].join('|');
   if(_ag.db!==DB)_ag={db:DB};if(_ag[key])return _ag[key];return _ag[key]=agg0(r,useF)}
-function aggLive(useF){const D=liveDay(),L=lydC(D,st.cal);let FR=liveFrac(L);if(FR==null)FR=1;
+function aggLive(useF){const D=liveDay(),L=lyMeta(D,st.cal);let FR=liveFrac(L);if(FR==null)FR=1;
   const o={tot:z(),st:{},ln:{},gs:{},mk:{},sb:{},cb:{},pr:{},live:true,fr:FR};const g=(m,k)=>m[k]||(m[k]=z());const ok=c=>!exl(c)&&(!useF||okStore(c));
   const add=(s,cy)=>{const keys=[[o.st,s.l],[o.ln,s.ln||'—'],[o.gs,DB.gen?`${s.ln} · ${s.sb}`:gest(s.ln||'')],[o.mk,s.mk||'—'],[o.sb,s.sb||'—']];
     if(!cy){const v=s.v*FR,q=s.q*FR;o.tot.ly+=v;o.tot.lyq+=q;for(const[m,k]of keys){const e=g(m,k);e.ly+=v;e.lyq+=q}return}
@@ -376,7 +393,7 @@ function chrome(){
   $('#chips').innerHTML=PER.map(([k,t])=>{if(k==='vivo')return`<button class="chip${st.per==='vivo'?' on':''}" data-p="vivo" role="tab" aria-selected="${st.per==='vivo'}">Hoje<small>${LIVE?'ao vivo · '+esc(LIVE.ts.slice(11,16)):'ao vivo'}</small></button>`;if(k==='mes')t=st.cal==='com'?'Mês com.':'Mês fiscal';if(k==='m1')t=st.cal==='com'?'M-1 com.':'M-1 fiscal';if(k==='hoje'&&MAX<TD)t=MAX===TD-1?'Ontem':'Último dia';const[r]=range(k,MAX);let f=null,l=null;for(let d=r[0];d<=r[1];d++)if(DAYS.has(d)){if(f==null)f=d;l=d}const x0=f??r[0],x1=l??r[1];const sub=x0===x1?dm(x0):`${dm(x0)}–${dm(x1)}`;const off=!hasData(r);return`<button class="chip${st.per===k?' on':''}${off?' off':''}" data-p="${k}" role="tab" aria-selected="${st.per===k}" title="${off?'Sem venda na base para este período':''}">${t}<small>${off?'sem base':sub}</small></button>`}).join('');
   $('#calbar').innerHTML=[['com','Comercial','26 a 25 · mesmo dia da semana'],['fis','Fiscal','1 a 31 · mesma data']].map(([c,t,d])=>`<button class="cbt${st.cal===c?' on':''}" data-cal="${c}" aria-pressed="${st.cal===c}"><b>${t}</b><small>${d}</small></button>`).join('');
   document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===st.view));
-  $('#ttl').textContent=st.view==='reg'?'REGIONAL':st.view==='share'?'SHARE DE MARCAS':st.view==='num'?'NUMERAÇÃO':st.f.loja||'TENNISBAR';
+  $('#ttl').textContent=st.view==='meta'?'METAS':st.view==='reg'?'REGIONAL':st.view==='share'?'SHARE DE MARCAS':st.view==='num'?'NUMERAÇÃO':st.f.loja||'TENNISBAR';
 }
 const GROW=1.05;let _ct={};
 function lyMeta(d,cal){const[y,m,x]=ymd(d);if(cal==='com'&&m===12&&(x===24||x===25||x===31))return dn(y-1,m,x);return lydC(d,cal)}
@@ -584,7 +601,7 @@ setInterval(async()=>{if(KEY&&st.per==='vivo'&&!document.hidden){await getLive(t
 document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&KEY&&(st.per==='vivo'||st.view==='vivo')&&Date.now()-LIVEAT>120000){await getLive(true);render()}});
 function vVivo(){
   if(!LIVE)return`<div class="empty">${esc(LIVEMSG||'Carregando a venda de hoje…')}<br><br>A venda de hoje é publicada pelo robô a cada 5 minutos.<br><br><button class="chip on" data-p="hoje">Ver ${MAX===dn(new Date().getFullYear(),new Date().getMonth()+1,new Date().getDate())-1?'ontem':dmy(MAX)}</button></div>`;
-  const H=dnS(LIVE.hoje),D=H,L=lydC(D,st.cal),isT=D===H;
+  const H=dnS(LIVE.hoje),D=H,L=lyMeta(D,st.cal),isT=D===H;
   const hh=+LIVE.ts.slice(11,13),mm=+LIVE.ts.slice(14,16),ch=isT?hh:99,fr=isT?mm/60:0;
   const z=()=>({v:0,q:0,c:0,lc:0,lf:0}),by={},hr={};
   for(const[ds,l,h,v,q,c]of LIVE.r){if(exl(l))continue;const d=dnS(ds);if(d!==D&&d!==L)continue;const o=by[l]||(by[l]=z());const x=hr[h]||(hr[h]={t:0,l:0});
@@ -620,7 +637,54 @@ function vVivo(){
   ${tbl(head,[tot,...rows].map(tr).join('').replace('<tr>','<tr class="tot">'),false,null)}<p class="note">Ranking: toque no título de uma coluna para ordenar. Toque numa loja para ver os produtos vendidos hoje ou no mês.</p>
   <p class="note">Projeção do dia = venda até agora × curva de venda do mesmo dia de 2025.${lyEst?' A venda de 2025 por hora é estimada pela curva típica do dia da semana, a partir do total do dia em 2025.':''} % Fem. mês = participação do feminino na venda da loja no mês até ontem (o tempo real não traz gênero). Meta conforme a opção escolhida na tela Lojas. Venda bruta dos cupons de venda (sem trocas).</p>`}
 
-function render(){if(DB){const[r]=range(st.per,MAX);const CS=compSet(r[0],r[1],st.cal);DB.partial=CS.miss.length>0&&CS.cy.size>0}chrome();const v=$('#view');v.innerHTML=st.view==='vendas'?vVendas():st.view==='reg'?vReg():st.view==='share'?vShare():st.view==='num'?vNum():(st.per==='vivo'?vVivo():vLojas());$('#chips').style.display='';if(st.per==='vivo'&&(st.view==='share'||st.view==='num'))v.insertAdjacentHTML('afterbegin','<p class="warnl">Ao vivo nas telas Lojas, Linhas e Regional. Aqui os números são da base até '+dmy(MAX)+'.</p>');else if(st.per==='vivo'&&st.view!=='lojas'&&LIVE&&LIVE.p&&LIVE.p.length)v.insertAdjacentHTML('afterbegin',`<div class="lv-upd" data-ts="${esc(LIVE.ts||'')}" data-pub="${esc(LIVE.pub||'')}"></div>`);else if(st.per==='vivo'&&st.view!=='lojas')v.insertAdjacentHTML('afterbegin','<p class="warnl">A venda de hoje por produto ainda não chegou do robô. Aqui os números são de '+dmy(MAX)+'.</p>');domSort(v);for(const h of v.querySelectorAll('th.son')){const w=h.closest('.tw'),f=h.parentNode.firstElementChild;const x=h.offsetLeft+h.offsetWidth-w.clientWidth;w.scrollLeft=x>0?x+8:0}}
+function metaBase(){const a=mStart(MAX);const[y,m]=ymd(a);const ny=m===12?y+1:y,nm=m===12?1:m+1;const end=st.cal==='com'?dn(ny,nm,25):dn(ny,nm,1)-1;
+  if(_mb.db===DB&&_mb.k===st.cal+'|'+st.mt+'|'+st.ex+'|'+MAX)return _mb;
+  const V={},M={};for(const s of DB.sales){(V[s.l]||(V[s.l]=new Map())).set(s.d,((V[s.l].get(s.d))||0)+s.v)}
+  for(const c of curCota()){if(c.d<a||c.d>end)continue;(M[c.l]||(M[c.l]=new Map())).set(c.d,(M[c.l].get(c.d)||0)+c.v)}
+  const S={};const g=(mp,d)=>mp?mp.get(d)||0:0;const nd=MAX-a+1,nRem=Math.max(0,end-MAX);
+  for(const s of DB.stores){const c=s.c,v=V[c],mt=M[c];let ty=0,tyc=0,lyc=0,t7=0,l7=0,rem=0,meta=0,mAte=0;const dv=[],dm_=[];
+    for(let d=a;d<=end;d++){const mv=g(mt,d);meta+=mv;dm_.push(mv);if(d<=MAX){const x=g(v,d);ty+=x;mAte+=mv;dv.push(x);const L=lydC(d,st.cal);if(DAYS.has(d)&&DAYS.has(L)){tyc+=x;lyc+=g(v,L);if(d>MAX-7){t7+=x;l7+=g(v,L)}}}else{const L=lyMeta(d,st.cal);rem+=g(v,L);dv.push(null)}}
+    if(!ty&&!meta)continue;
+    let p,how;const nc=DB.nc&&DB.nc.has(c);
+    if(!nc&&lyc>0&&rem>0){const iM=tyc/lyc,i7=l7>0?t7/l7:iM;p=ty+rem*(iM+i7)/2;how='ly'}
+    else if(mAte>0){p=ty+(meta-mAte)*(ty/mAte);how='meta'}else{p=nd>0?ty/nd*(end-a+1):ty;how='media'}
+    const pd=[];for(let d=MAX+1;d<=end;d++){const L=lyMeta(d,st.cal);pd.push(how==='ly'?g(v,L):how==='meta'?g(mt,d):ty/nd)}const ps=pd.reduce((x,y)=>x+y,0)||1;
+    S[c]={ty,meta,mAte,p,how,dv,dm:dm_,pd:pd.map(x=>x/ps*(p-ty))}}
+  _mb={db:DB,k:st.cal+'|'+st.mt+'|'+st.ex+'|'+MAX,a,end,nd,nRem,S};return _mb}
+let _mb={};
+function metaSum(list){const B=_mb;const o={ty:0,meta:0,mAte:0,p:0,dv:[],dm:[],pd:[],n:0};const L=B.end-B.a+1;for(let i=0;i<L;i++){o.dm.push(0);if(i<B.nd)o.dv.push(0)}for(let i=0;i<B.nRem;i++)o.pd.push(0);
+  for(const c of list){const s=B.S[c];if(!s)continue;o.n++;o.ty+=s.ty;o.meta+=s.meta;o.mAte+=s.mAte;o.p+=s.p;s.dm.forEach((x,i)=>o.dm[i]+=x);for(let i=0;i<B.nd;i++)o.dv[i]+=s.dv[i]||0;s.pd.forEach((x,i)=>o.pd[i]+=x)}return o}
+function metaRow(o){const B=_mb;const falta=Math.max(0,o.meta-o.ty);return{meta:o.meta,ty:o.ty,pc:o.meta?o.ty/o.meta*100:null,pa:o.mAte?o.ty/o.mAte*100:null,p:o.p,pp:o.meta?o.p/o.meta*100:null,gap:o.p-o.meta,falta,need:B.nRem?falta/B.nRem:null,pday:B.nRem?(o.p-o.ty)/B.nRem:null}}
+function metaChart(o){const B=_mb;const L=B.end-B.a+1;let cm=0,cv=0,cp=0;const M=[],V=[],Pj=[];
+  for(let i=0;i<L;i++){cm+=o.dm[i];M.push(cm);if(i<B.nd){cv+=o.dv[i];V.push(cv);cp=cv}else{cp+=o.pd[i-B.nd]||0;Pj.push(cp)}}
+  const W=340,H=170,pl=6,pr=6,pt=12,pb=22,mx=Math.max(M[L-1]||0,cp,cv)*1.05||1;const x=i=>pl+(W-pl-pr)*i/(L-1||1),y=v=>pt+(H-pt-pb)*(1-v/mx);
+  const path=(arr,o0=0)=>arr.map((v,i)=>`${i?'L':'M'}${x(i+o0).toFixed(1)},${y(v).toFixed(1)}`).join('');
+  const pj=Pj.length?path([cv,...Pj],B.nd-1):'';const lab=[0,Math.floor((L-1)/2),L-1].map(i=>`<text x="${x(i)}" y="${H-6}" text-anchor="${i===0?'start':i===L-1?'end':'middle'}">${dm(B.a+i)}</text>`).join('');
+  return`<div class="mchart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Meta acumulada, venda acumulada e projeção do mês"><line x1="${pl}" x2="${W-pr}" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)"/><path d="${path(M)}" fill="none" stroke="#9aa0b5" stroke-width="2" stroke-dasharray="4 3"/><path d="${path(V)}" fill="none" stroke="var(--brand)" stroke-width="3"/>${pj?`<path d="${pj}" fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-dasharray="2 4" opacity=".7"/>`:''}<line x1="${x(B.nd-1)}" x2="${x(B.nd-1)}" y1="${pt}" y2="${H-pb}" stroke="var(--line)" stroke-dasharray="2 3"/>${lab}</svg>
+  <div class="mleg"><span><i style="background:#9aa0b5"></i>Meta acumulada</span><span><i style="background:var(--brand)"></i>Venda acumulada</span><span><i class="dash"></i>Projeção</span></div></div>`}
+function vMeta(){
+  if(!DB.hasCota)return`<div class="empty">A base ainda não tem meta cadastrada.</div>`;
+  const B=metaBase();const okS=c=>!exl(c)&&okStore(c);const lojas=DB.stores.filter(s=>okS(s.c)&&B.S[s.c]&&REG[s.c]);
+  const T=metaSum(lojas.map(s=>s.c)),t=metaRow(T);const lbl=st.cal==='com'?'Mês comercial':'Mês fiscal';
+  const cl=v=>v==null?'':v>=100?'ok':v>=95?'warn':'bad';
+  let h=exBar()+metaCard()+`<div class="flt">${selF('fL','Loja',DB.stores.filter(s=>!exl(s.c)).map(s=>[s.c,`${s.c} ${s.n}`]),st.f.loja)}${selF('fR','Regional',uniq('reg'),st.f.reg)}</div>`;
+  h+=`<div class="h2">${lbl} · ${dm(B.a)} a ${dmy(B.end)}<span>venda até ${dmy(MAX)} · ${B.nRem} dias pela frente</span></div>`;
+  h+=`<div class="mk4"><div class="mkc"><small>Meta do mês</small><b>R$ ${R$(t.meta)}</b></div><div class="mkc"><small>Realizado</small><b>R$ ${R$(t.ty)}</b><em>${P(t.pc)}% da meta do mês</em></div><div class="mkc"><small>Meta até ${dm(MAX)}</small><b>R$ ${R$(T.mAte)}</b><em class="${cl(t.pa)}">${P(t.pa)}% atingido</em></div><div class="mkc hl"><small>Projeção de fechamento</small><b class="${cl(t.pp)}">R$ ${R$(t.p)}</b><em class="${cl(t.pp)}">${P(t.pp)}% da meta</em></div></div>`;
+  h+=`<div class="proj"><div class="pg"><span>Falta vender <b>R$ ${R$(t.falta)}</b></span><span>Precisa por dia <b>R$ ${t.need==null?'—':R$(t.need)}</b></span><span>Tendência por dia <b>R$ ${t.pday==null?'—':R$(t.pday)}</b></span><span>${t.gap>=0?'Sobra':'Gap'} projetado <b class="${t.gap>=0?'g':'r'}">${t.gap>=0?'+':'−'}R$ ${R$(Math.abs(t.gap))}</b></span></div></div>`;
+  h+=metaChart(T);
+  const gk=st.rgb==='tip'?'tip':'reg';const G={};for(const s of lojas){if(!REG[s.c])continue;const k=s[gk]||'—';(G[k]||(G[k]=[])).push(s.c)}
+  const head=['Meta mês','Realizado','%Meta','%Até hoje','Projeção','%Proj.','Gap proj.','Precisa/dia'];
+  const cells=r=>`<td>${R$(r.meta)}</td><td>${R$(r.ty)}</td><td class="${cls(r.pc)}">${P(r.pc)}</td><td class="${cls(r.pa)}">${P(r.pa)}</td><td>${R$(r.p)}</td><td class="${cls(r.pp)}">${P(r.pp)}</td><td class="${r.gap>=0?'g':'r'}">${r.gap>=0?'+':'−'}${R$(Math.abs(r.gap))}</td><td>${r.need==null?'—':R$(r.need)}</td>`;
+  const hasCl=DB.stores.some(s=>s.tip);
+  h+=`<div class="h2">Por ${gk==='tip'?'cluster':'regional'}<span>ordenado pela projeção</span></div>`+(hasCl?`<div class="flt"><div class="full"><div class="seg s3" style="grid-template-columns:repeat(2,minmax(0,1fr))">${[['reg','Regional'],['tip','Cluster']].map(([k,x])=>`<button class="sgb${st.rgb===k?' on':''}" data-rgb="${k}">${x}</button>`).join('')}</div></div></div>`:'');
+  const gr=Object.entries(G).map(([k,cs])=>({k,n:cs.length,r:metaRow(metaSum(cs))})).sort((x,y)=>(y.r.pp??-1)-(x.r.pp??-1));
+  h+=`<div class="tw fix"><table><thead><tr><th>${gk==='tip'?'Cluster':'Regional'}</th>${head.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${gr.map(x=>`<tr><td><span class="sc">${esc(x.k)}</span><span class="sn">${x.n} lojas</span></td>${cells(x.r)}</tr>`).join('')}</tbody></table></div>`;
+  const ls=lojas.map(s=>({s,r:metaRow(metaSum([s.c])),how:B.S[s.c].how})).sort((x,y)=>(y.r.pp??-1)-(x.r.pp??-1));
+  const nOk=ls.filter(x=>(x.r.pp??0)>=100).length;
+  h+=`<div class="h2">Lojas · projeção<span>${nOk} de ${ls.length} projetam bater a meta</span></div><div class="tw fix"><table><thead><tr><th>Filial</th>${head.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${ls.map(x=>`<tr class="click" data-sd="${esc(x.s.c)}"><td><span class="sc">${esc(x.s.c)}${x.how!=='ly'?' *':''}</span><span class="sn">${esc(x.s.n)}</span></td>${cells(x.r)}</tr>`).join('')}</tbody></table></div>`;
+  return h+`<p class="note">Projeção = venda até ${dm(MAX)} + venda do ano anterior nos dias que faltam (${dm(MAX+1)} a ${dm(B.end)}), ajustada pelo ritmo da loja (média entre o ritmo do mês e o dos últimos 7 dias contra o ano anterior). * Loja sem base comparável: projeção pelo ritmo contra a meta. Precisa/dia = falta vender ÷ dias que faltam; tendência/dia = o que a projeção espera vender por dia. Gap = projeção − meta. Considera as 31 lojas das regionais.</p>`}
+
+function render(){if(DB){const[r]=range(st.per,MAX);const CS=compSet(r[0],r[1],st.cal);DB.partial=CS.miss.length>0&&CS.cy.size>0}chrome();const v=$('#view');v.innerHTML=st.view==='meta'?vMeta():st.view==='vendas'?vVendas():st.view==='reg'?vReg():st.view==='share'?vShare():st.view==='num'?vNum():(st.per==='vivo'?vVivo():vLojas());$('#chips').style.display='';if(st.per==='vivo'&&(st.view==='share'||st.view==='num'))v.insertAdjacentHTML('afterbegin','<p class="warnl">Ao vivo nas telas Lojas, Linhas e Regional. Aqui os números são da base até '+dmy(MAX)+'.</p>');else if(st.per==='vivo'&&st.view!=='lojas'&&LIVE&&LIVE.p&&LIVE.p.length)v.insertAdjacentHTML('afterbegin',`<div class="lv-upd" data-ts="${esc(LIVE.ts||'')}" data-pub="${esc(LIVE.pub||'')}"></div>`);else if(st.per==='vivo'&&st.view!=='lojas')v.insertAdjacentHTML('afterbegin','<p class="warnl">A venda de hoje por produto ainda não chegou do robô. Aqui os números são de '+dmy(MAX)+'.</p>');domSort(v);for(const h of v.querySelectorAll('th.son')){const w=h.closest('.tw'),f=h.parentNode.firstElementChild;const x=h.offsetLeft+h.offsetWidth-w.clientWidth;w.scrollLeft=x>0?x+8:0}}
 
 const shoe='<svg viewBox="0 0 200 100"><path d="M18 70c0-14 10-22 22-26l30-10c8-3 14-12 20-20 4 6 12 12 24 14 10 2 18 8 26 16 12 12 30 12 42 18 8 4 8 14 0 16H26c-6 0-8-3-8-8z" fill="#ececec" stroke="#222" stroke-width="3"/><path d="M14 78h172" stroke="#ff5a1f" stroke-width="8" stroke-linecap="round"/><path d="M70 40l10 8M80 34l10 8M90 28l10 8" stroke="#222" stroke-width="3" stroke-linecap="round"/></svg>';
 function prod(c){const td=st.td==='acum'||!st.td?null:+st.td;const[y,m]=ymd(MAX);const r=td?[td,td]:[dn(y,m,1),MAX];const o=agg(r);const e=o.pr[c]||z();const p=DB.prods[c]||{};const k=kpi(e);const q=pest(p);
