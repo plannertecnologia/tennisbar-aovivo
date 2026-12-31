@@ -170,10 +170,6 @@ SRC = f'Qlik · Vendas (V2) · até {ontem.strftime("%d/%m/%Y")}'
 G=['FEMININO','MASCULINO','INFANTIL'];GI={g:i for i,g in enumerate(G)}
 def n1(t):
   m=re.match(r'\s*(\d+)',str(t or ''));return int(m.group(1)) if m else None
-def by_size(t):
-  n=n1(t)
-  if n is None: return None
-  return 'INFANTIL' if n<34 else 'FEMININO' if n<=38 else 'MASCULINO'
 def named(d):
   d=(d or '').upper()
   if re.search(r'\bINF|JUV|KIDS|BABY|INFANTIL',d): return 'INFANTIL'
@@ -187,26 +183,37 @@ def named2(d):
   if 'FEMININ' in d: return 'FEMININO'
   if 'MASCULIN' in d: return 'MASCULINO'
   return None
-def gen1(r):
-  g=r[6];nm=named2(r[7])
-  if nm: g=nm
-  if r[5]=='CALÇADOS':
-    n=n1(r[10])
-    if g=='UNISSEX': return by_size(r[10]) or named(r[7])
-    if g=='MASCULINO' and n is not None and n<=37: return 'INFANTIL' if n<34 else 'FEMININO'
-    if g=='FEMININO' and n is not None and n>=40: return 'MASCULINO'
-  return g if g in GI else None
+# REGRA DE GENERO DOS CALCADOS (quem manda e a numeracao; o cadastro so diz se o produto e unissex):
+#   ate 33 = infantil | 34 a 38 = feminino | 40 em diante = masculino
+#   39 esta nas duas faixas = vale o cadastro (feminino ou masculino)
+#   produto unissex, do 34 para cima = 50% feminino e 50% masculino
+#   grade com barra (37/38, chinelos) = unissex, 50/50; se comecar abaixo de 33 = infantil
+MEIO=[('FEMININO',0.5),('MASCULINO',0.5)]
+def gen_num(g,tam):
+  n=n1(tam)
+  if n is None: return None
+  if '/' in str(tam): return [('INFANTIL',1.0)] if n<33 else MEIO
+  if n<=33: return [('INFANTIL',1.0)]
+  if g=='UNISSEX': return MEIO
+  if n<=38: return [('FEMININO',1.0)]
+  if n>=40: return [('MASCULINO',1.0)]
+  return [(g,1.0)] if g in ('FEMININO','MASCULINO') else MEIO
+def gcad(r): return named2(r[7]) or r[6]
 br=C.defaultdict(lambda:[0.0,0.0])
 for r in rows:
   if not r[7] or r[5]!='CALÇADOS': continue
-  g=gen1(r)
-  if g=='FEMININO': br[r[11]][0]+=abs(r[14] or 0)
-  elif g=='MASCULINO': br[r[11]][1]+=abs(r[14] or 0)
+  for g,w in gen_num(gcad(r),r[10]) or []:
+    if g=='FEMININO': br[r[11]][0]+=abs(r[14] or 0)*w
+    elif g=='MASCULINO': br[r[11]][1]+=abs(r[14] or 0)*w
 tf=sum(v[0] for v in br.values());tm=sum(v[1] for v in br.values());rede=tf/(tf+tm)
 ratio={k:v[0]/(v[0]+v[1]) for k,v in br.items() if v[0]+v[1]>=5000}
 def parts(r):
-  g=gen1(r)
-  if g: return [(g,1.0)]
+  g=gcad(r)
+  if r[5]=='CALÇADOS':
+    p=gen_num(g,r[10])
+    if p: return p
+    if g=='UNISSEX': return MEIO
+  if g in GI: return [(g,1.0)]
   nm=named(r[7])
   if nm: return [(nm,1.0)]
   f=ratio.get(r[11],rede);return [('FEMININO',f),('MASCULINO',1-f)]
@@ -225,8 +232,8 @@ for r in rows:
   if k not in pm:
     pm[k]=len(prods);tp=(r[4] or '');prods.append([str(r[9]).strip(),str(r[12]).strip(),str(r[7]).strip(),r[11],r[5],r[6],(r[21] or '').strip(),str(r[19] or '').strip(),tp,1 if ('CHINELO' in tp.upper() or str(r[7] or '').strip().upper().startswith(('CHINELO','CHINILO'))) else 0])
   pi=pm[k]
-  if r[16] and r[1]==2026: est[(si,pi)]+=r[16]
-  if r[16] and r[1]==2026 and r[10]:
+  if r[16]: est[(si,pi)]+=r[16]
+  if r[16] and r[10]:
     if r[11] not in mi: mi[r[11]]=len(mks);mks.append(r[11])
     if r[5] not in gri: gri[r[5]]=len(grs);grs.append(r[5])
     for g,w in parts(r):
