@@ -93,7 +93,6 @@ button,select,input{font:inherit;color:inherit}
   <div class="logo">TENNIS<b>BAR</b><small>Real Time</small></div>
   <nav class="tabs" aria-label="Telas">
     <button class="tab on" data-v="lojas">Lojas</button>
-    <button class="tab" data-v="vivo">Ao vivo</button>
     <button class="tab" data-v="vendas">Linhas</button>
     <button class="tab" data-v="reg">Regional</button>
     <button class="tab" data-v="share">Share</button>
@@ -186,19 +185,24 @@ td.rk{color:var(--mut);font-size:14px;width:28px;text-align:center}
 .lv-k span{display:block;font-size:12px;color:var(--mut);font-weight:600}.lv-k b{display:block;font:800 24px/1.15 "Barlow Condensed",sans-serif}.lv-k small{font-size:12px;color:var(--mut)}
 .lv-box{margin:0 8px 10px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px}
 .lv-ch{width:100%;height:auto;display:block}.lv-lg{font-size:12px;color:var(--mut);display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px}.lv-lg i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.rkn{float:left;margin:1px 8px 8px 0;display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;border-radius:10px;background:#eef0f6;color:#43465e;font-size:11px;font-weight:800;margin-right:6px;padding:0 5px}.rkn.top{background:#3d5afe;color:#fff}
+.vsh{cursor:pointer;white-space:nowrap}.vsh.on{color:#3d5afe}
+.sdh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.sdh h3{margin:0}.sdh small{color:#62647a}.sdx{width:auto!important;padding:6px 12px!important;margin:0!important}.sdseg{margin-top:10px}
+.gpills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.gpill{background:#eef1ff;color:#2a3170;border-radius:999px;padding:5px 10px;font-size:12px}.gpill b{margin-right:4px}
+.ke{background:#21b36b!important}
+.lv-upd{margin:0 8px 8px;padding:7px 10px;border-radius:10px;background:#eef1ff;color:#2a3170;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}.lv-upd:before{content:'';width:8px;height:8px;border-radius:50%;background:#21b36b;box-shadow:0 0 0 3px #21b36b33;flex:none}.lv-upd.velho:before{background:#e0a100;box-shadow:0 0 0 3px #e0a10033}
 .lv-warn{margin:0 8px 8px;padding:8px 10px;border-radius:10px;background:#fff4cc;color:#6b5200;font-size:13px;font-weight:600}
 </style>
 <main id="view"></main>
 
 <style>
-.dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);background:var(--bg2);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(21,20,46,.08);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:6}
+.dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);background:var(--bg2);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(21,20,46,.08);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:6}
 .ib{background:none;border:0;color:var(--mut);display:grid;justify-items:center;gap:2px;font:700 11px Barlow,sans-serif;min-height:52px;cursor:pointer;border-radius:10px}
 .ib svg{width:26px;height:26px}
 .ib.on{color:var(--brand)}.ib.on svg{color:var(--brand)}
 </style>
 <nav class="dock" aria-label="Atalhos">
   <button class="ib on" data-v="lojas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v7h14v-7"/><path d="M10 20v-4h4v4"/></svg>Lojas</button>
-  <button class="ib" data-v="vivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>Ao vivo</button>
   <button class="ib" data-v="vendas"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17c3 0 4-1 6-3l3-3c1 1 2 1.5 4 1.5 2.5 0 5 1.5 5 4.5H3z"/><rect x="3" y="18" width="18" height="2.5" rx="1"/></svg>Linhas</button>
   <button class="ib" data-v="reg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Regional</button>
   <button class="ib" data-v="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v9h9"/><path d="M21 12a9 9 0 1 1-9-9"/></svg>Share</button>
@@ -281,13 +285,13 @@ function demo(){
   for(let d=dn(2026,12,1);d<=dn(2026,12,31);d++)for(const s of stores)cota.push({d,l:s.c,k:'',v:9000*s.f});
   return{stores,prods,sales,cota,cup,estLY:null,src:'Dados de exemplo (ilustrativos)',hasCota:true,hasCost:true,hasCup:true,hasProd:true};
 }
-const REG={"BAR 08": "Capital", "BAR 17": "Capital", "BAR 28": "Capital", "BAR 34": "Capital", "BAR 35": "Capital", "BAR 51": "Capital", "BAR 53": "Capital", "BAR 56": "Capital", "BAR 60": "Capital", "BAR 61": "Capital", "BAR 01": "ABC", "BAR 09": "ABC", "BAR 18": "ABC", "BAR 50": "ABC", "BAR 52": "ABC", "BAR 59": "ABC", "BAR 04": "Grande SP", "BAR 07": "Grande SP", "BAR 21": "Grande SP", "BAR 33": "Grande SP", "BAR 39": "Grande SP", "BAR 43": "Grande SP", "BAR 49": "Grande SP", "BAR 54": "Grande SP", "BAR 55": "Grande SP", "BAR 06": "Interior e Vale", "BAR 11": "Interior e Vale", "BAR 13": "Interior e Vale", "BAR 16": "Interior e Vale", "BAR 22": "Interior e Vale", "BAR 23": "Interior e Vale", "BAR 58": "Interior e Vale", "BAR 03": "Interior e Vale"};
-function fromJSON(j){LK=j.lk||null;const stores=j.stores.map(([c,n,rg,cl])=>({c,n,cid:'',tip:cl||'',reg:rg||REG[c]||'Sem regional'})).sort((a,b)=>a.c.localeCompare(b.c,'pt-BR',{numeric:true}));
+const REG={"BAR 01": "Regional 1 · Martins", "BAR 08": "Regional 1 · Martins", "BAR 09": "Regional 1 · Martins", "BAR 18": "Regional 1 · Martins", "BAR 28": "Regional 1 · Martins", "BAR 34": "Regional 1 · Martins", "BAR 50": "Regional 1 · Martins", "BAR 51": "Regional 1 · Martins", "BAR 59": "Regional 1 · Martins", "BAR 60": "Regional 1 · Martins", "BAR 03": "Regional 2 · Lucas", "BAR 04": "Regional 2 · Lucas", "BAR 06": "Regional 2 · Lucas", "BAR 07": "Regional 2 · Lucas", "BAR 11": "Regional 2 · Lucas", "BAR 13": "Regional 2 · Lucas", "BAR 16": "Regional 2 · Lucas", "BAR 22": "Regional 2 · Lucas", "BAR 23": "Regional 2 · Lucas", "BAR 58": "Regional 2 · Lucas", "BAR 17": "Regional 3 · Diego", "BAR 21": "Regional 3 · Diego", "BAR 33": "Regional 3 · Diego", "BAR 35": "Regional 3 · Diego", "BAR 43": "Regional 3 · Diego", "BAR 49": "Regional 3 · Diego", "BAR 53": "Regional 3 · Diego", "BAR 54": "Regional 3 · Diego", "BAR 55": "Regional 3 · Diego", "BAR 56": "Regional 3 · Diego", "BAR 61": "Regional 3 · Diego"};const TIP={"BAR 03": "Shopping", "BAR 11": "Shopping", "BAR 13": "Rua", "BAR 23": "Shopping", "BAR 33": "Rua", "BAR 43": "Rua", "BAR 49": "Shopping", "BAR 55": "Shopping", "BAR 58": "Shopping", "BAR 18": "Rua", "BAR 28": "Shopping", "BAR 52": "Shopping", "BAR 53": "Shopping", "BAR 54": "Shopping", "BAR 56": "Shopping", "BAR 01": "Rua", "BAR 04": "Shopping", "BAR 06": "Rua", "BAR 07": "Rua", "BAR 09": "Shopping", "BAR 16": "Rua", "BAR 22": "Shopping", "BAR 50": "Shopping", "BAR 59": "Shopping", "BAR 08": "Rua", "BAR 17": "Rua", "BAR 21": "Shopping", "BAR 34": "Rua", "BAR 35": "Rua", "BAR 51": "Shopping", "BAR 60": "Rua", "BAR 61": "Rua"};
+function fromJSON(j){LK=j.lk||null;const stores=j.stores.map(([c,n,rg,cl])=>({c,n,cid:'',tip:TIP[c]||cl||'',reg:REG[c]||'Sem regional'})).sort((a,b)=>a.c.localeCompare(b.c,'pt-BR',{numeric:true}));
   if(j.v>=2){const prods={},keys=[];for(const[cod,cor,ds,mk,gr,ge,corn,ref,tp,chf]of j.prods){const k=cod+'|'+cor;keys.push(k);prods[k]={cod,cor,ds:String(ds).replace(/\s*\bUNISS?EX\b/gi,'').trim(),mk,ln:gr,sb:ge,corn,ref,tp,est:{},ch:chf!=null?!!chf:/CHINELO|SLIDE/i.test(ds)}}
     for(const[si,pi,q]of j.est)prods[keys[pi]].est[j.stores[si][0]]=q;
     const sales=j.rows.map(([d,si,pi,q,v,c,gi])=>{const p=prods[keys[pi]];return{d,l:j.stores[si][0],p:keys[pi],q,v,c,ln:p.ln,mk:p.mk,sb:j.gens&&gi!=null?j.gens[gi]:p.sb}});
-    const num=j.num?j.num.rows.map(([d,si,mi,gi,tm,q,v,ge,ch])=>({d,l:j.stores[si][0],mk:j.num.mk[mi],gr:j.num.gr[gi],tm,q,v,g:ge!=null?j.gens[ge]:null,ch:!!ch})):null;
-    const numE=j.num&&j.num.est?j.num.est.map(([si,mi,gi,tm,q,ge,ch])=>({l:j.stores[si][0],mk:j.num.mk[mi],gr:j.num.gr[gi],tm,q,g:ge!=null?j.gens[ge]:null,ch:!!ch})):null;
+    const num=j.num?j.num.rows.map(([d,si,mi,gi,tm,q,v,ge,ch])=>({d,l:j.stores[si][0],mk:j.num.mk[mi],gr:j.num.gr[gi],tm:normT(tm),q,v,g:ge!=null?j.gens[ge]:null,ch:!!ch})):null;
+    const numE=j.num&&j.num.est?j.num.est.map(([si,mi,gi,tm,q,ge,ch])=>({l:j.stores[si][0],mk:j.num.mk[mi],gr:j.num.gr[gi],tm:normT(tm),q,g:ge!=null?j.gens[ge]:null,ch:!!ch})):null;
     const cota=(j.cota||[]).map(([d,si,v])=>({d,l:j.stores[si][0],k:'',v}));
     return{stores,prods,sales,cota,cotaOf:cota.length?cota:null,cup:{},estLY:null,src:j.src,hasCota:cota.length>0,hasCost:true,hasCup:false,hasProd:true,gen:true,num,numE,numDays:num?new Set(num.map(x=>x.d)):null}}
   const sales=j.rows.map(([d,si,li,mi,tm,q,v])=>({d,l:j.stores[si][0],p:'',q,v,c:null,ln:j.ln[li],mk:j.mk[mi],sb:tm}));
@@ -301,14 +305,40 @@ function mrange(y,m){const a=dn(y,m,1),b=dn(m===12?y+1:y,m===12?1:m+1,1)-1;retur
 const cmStart=R=>{const[y,m,x]=ymd(R);if(x>=26)return dn(y,m,26);return m===1?dn(y-1,12,26):dn(y,m-1,26)};
 const mStart=R=>{if(st.cal==='com')return cmStart(R);const[y,m]=ymd(R);return dn(y,m,1)};
 const mLbl=()=>st.cal==='com'?'Mês comercial':'Mês fiscal';
-function range(p,R){if(p==='vivo')p='hoje';const[y,m,x]=ymd(R);const mw=(wd(R)+6)%7,w0=R-mw;const c0=mStart(R),p0=mStart(c0-1),pp0=mStart(p0-1);
+function range(p,R){if(p==='vivo'){const D=liveDay();if(D!=null&&LIVE.p&&LIVE.p.length)return[[D,D],[D-1,D-1]];p='hoje'}const[y,m,x]=ymd(R);const mw=(wd(R)+6)%7,w0=R-mw;const c0=mStart(R),p0=mStart(c0-1),pp0=mStart(p0-1);
   switch(p){case'hoje':return[[R,R],[R-1,R-1]];case'd1':return[[R-1,R-1],[R-2,R-2]];case'd2':return[[R-2,R-2],[R-3,R-3]];case'd7':return[[R-6,R],[R-13,R-7]];case'smn':return[[w0-7,w0-1],[w0-14,w0-8]];
   case'm1':return[[p0,c0-1],[pp0,p0-1]];
   default:return[[c0,R],[p0,Math.min(c0-1,p0+(R-c0))]]}}
 const hasData=([a,b])=>{for(let d=a;d<=b;d++)if(DAYS.has(d))return true;return false};
 const okStore=c=>{if(exl(c))return false;const s=DB.sm[c],f=st.f;if(!s)return!f.loja&&!f.cid&&!f.tip&&!f.reg;return(!f.loja||f.loja===c)&&(!f.cid||f.cid===s.cid)&&(!f.tip||f.tip===s.tip)&&(!f.reg||f.reg===s.reg)};
 const z=()=>({v:0,vc:0,c:0,q:0,ly:0,lyq:0,ct:0,n:0,pu:0,f:0});
-function agg([a,b],useF=true){
+const liveDay=()=>LIVE&&LIVE.hoje?dnS(LIVE.hoje):null;
+function liveSales(){if(!LIVE||!LIVE.p||!DB)return[];if(LIVE._s&&LIVE._db===DB)return LIVE._s;const D=liveDay();
+  if(!DB._gs){const gs={};for(const s of DB.sales){if(s.d<MAX-60)continue;const g=gs[s.p]||(gs[s.p]={});g[s.sb]=(g[s.sb]||0)+Math.abs(s.v)}DB._gs=gs}
+  const out=[];for(const[l,cod,cor,v,q,c]of LIVE.p){const k=cod+'|'+cor;let p=DB.prods[k];
+    if(!p){p=DB.prods[k]={cod,cor,ds:'Produto '+cod,mk:'—',ln:'OUTROS',sb:'OUTROS',corn:cor,ref:'',tp:'',est:{},ch:false}}
+    const g=DB._gs[k];const tot=g?Object.values(g).reduce((x,y)=>x+y,0):0;
+    if(tot>0){for(const[sb,w]of Object.entries(g)){const f=w/tot;if(f>0)out.push({d:D,l,p:k,q:q*f,v:v*f,c:c*f,ln:p.ln,mk:p.mk,sb})}}
+    else out.push({d:D,l,p:k,q,v,c,ln:p.ln,mk:p.mk,sb:/^(FEMININO|MASCULINO|INFANTIL)$/.test(p.sb)?p.sb:'OUTROS'})}
+  LIVE._s=out;LIVE._db=DB;return out}
+function liveFrac(L){if(!LIVE)return 1;const hh=+LIVE.ts.slice(11,13),fr=+LIVE.ts.slice(14,16)/60;let a=0,t=0;for(const[ds,l,h,v]of LIVE.r){if(dnS(ds)!==L||exl(l))continue;t+=v;a+=h<hh?v:h===hh?v*fr:0}return t>0?a/t:null}
+let _ag={};
+function agg(r,useF=true){const key=[r[0],r[1],useF,st.f.loja,st.f.cid,st.f.tip,st.f.reg,st.ex,st.sss,st.cal,st.mt,st.per==='vivo'&&LIVE?LIVE.pub||LIVE.ts:''].join('|');
+  if(_ag.db!==DB)_ag={db:DB};if(_ag[key])return _ag[key];return _ag[key]=agg0(r,useF)}
+function aggLive(useF){const D=liveDay(),L=lydC(D,st.cal);let FR=liveFrac(L);if(FR==null)FR=1;
+  const o={tot:z(),st:{},ln:{},gs:{},mk:{},sb:{},cb:{},pr:{},live:true,fr:FR};const g=(m,k)=>m[k]||(m[k]=z());const ok=c=>!exl(c)&&(!useF||okStore(c));
+  const add=(s,cy)=>{const keys=[[o.st,s.l],[o.ln,s.ln||'—'],[o.gs,DB.gen?`${s.ln} · ${s.sb}`:gest(s.ln||'')],[o.mk,s.mk||'—'],[o.sb,s.sb||'—']];
+    if(!cy){const v=s.v*FR,q=s.q*FR;o.tot.ly+=v;o.tot.lyq+=q;for(const[m,k]of keys){const e=g(m,k);e.ly+=v;e.lyq+=q}return}
+    o.tot.v+=s.v;o.tot.vc+=s.v;o.tot.c+=s.c||0;o.tot.q+=s.q;const fe=s.sb==='FEMININO';if(fe)o.tot.f+=s.v;
+    for(const[m,k]of keys){const e=g(m,k);e.v+=s.v;e.vc+=s.v;e.c+=s.c||0;e.q+=s.q;if(fe)e.f+=s.v}
+    const cb=g(o.cb,`${s.ln||'—'}|${s.mk||'—'}|${s.sb||'—'}`);cb.v+=s.v;cb.c+=s.c||0;cb.q+=s.q;const pr=g(o.pr,s.p);pr.v+=s.v;pr.c+=s.c||0;pr.q+=s.q};
+  for(const s of liveSales())if(ok(s.l))add(s,true);
+  for(const s of DB.sales)if(s.d===L&&ok(s.l))add(s,false);
+  for(const c of curCota()){if(c.d!==D||!ok(c.l))continue;o.tot.ct+=c.v;g(o.st,c.l).ct+=c.v}
+  for(const[ds,l,h,v,q,n]of LIVE.r){if(dnS(ds)!==D||!ok(l))continue;o.tot.n+=n;g(o.st,l).n+=n}
+  return o}
+function agg0([a,b],useF=true){
+  if(st.per==='vivo'&&LIVE&&LIVE.p&&a===b&&a===liveDay())return aggLive(useF);
   const CS=compSet(a,b,st.cal);const o={tot:z(),st:{},ln:{},gs:{},mk:{},sb:{},cb:{},pr:{}};const g=(m,k)=>m[k]||(m[k]=z());
   const ok=c=>!exl(c)&&(!useF||okStore(c));
   for(const s of DB.sales){const cy=s.d>=a&&s.d<=b,ly=CS.ly.has(s.d),cc=CS.cy.has(s.d);if(!(cy||ly)||!ok(s.l))continue;
@@ -330,7 +360,7 @@ const avail=c=>!c.need||DB[c.need];
 const STC=[C('Meta',k=>k.ct?R$(k.ct):'—',k=>cls(k.pc),'hasCota'),C('Venda',k=>R$(k.v),k=>cls(main(k))),C('%Meta',k=>P(k.pc),k=>cls(k.pc),'hasCota'),C('Venda comp.',k=>R$(k.vc),()=>'','partial'),C('Venda LY',k=>k.lyv?R$(k.lyv):'—'),C('%LY',k=>P(k.ly),k=>cls(k.ly)),C('% Fem.',k=>P(k.pf)),C('%Mrg',k=>P(k.m),(k,x)=>x&&k.m!=null&&x.m!=null&&k.m>=x.m?'g':'','hasCost'),C('IPC',k=>k.ipc==null?'—':nf2.format(k.ipc),()=>'','hasCup'),C('%PU',k=>k.pu==null?'—':nf0.format(k.pu),()=>'','hasCup'),C('TKM',k=>k.tkm==null?'—':R$(k.tkm),()=>'','hasCup'),C('Peças',k=>nf0.format(k.q)),C('PM',k=>k.pm==null?'—':R$(k.pm))];
 const KEYOF={'% Fem.':'pf','Meta':'ct','%Meta':'pc','Venda comp.':'vc','Cota':'ct','Venda':'v','%Cota':'pc','Venda LY':'lyv','%LY':'ly','%Mrg':'m','% Margem':'m','IPC':'ipc','%PU':'pu','TKM':'tkm','Peças':'q','PM':'pm'};
 const SK=[['v','Venda'],['lyv','Venda LY'],['ly','%LY'],['ct','Meta','hasCota'],['pc','%Meta','hasCota'],['m','Margem','hasCost'],['q','Peças'],['pm','PM'],['tkm','TKM','hasCup'],['ipc','IPC','hasCup']];
-const sk=()=>st.sk||(DB.hasCota?'pc':'ly');
+const sk=()=>st.sk||'v';
 const sv=k=>k[sk()];
 const srt=(arr,get)=>{const allNull=arr.every(o=>sv(get(o))==null);const val=o=>allNull?get(o).v:sv(get(o));return arr.sort((a,b)=>{const x=val(a),y=val(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return-1;return st.sd*(x-y)})}
 const th=t=>{const k=KEYOF[t];if(!k)return`<th>${t}</th>`;const on=k===sk();return`<th data-s="${k}" class="${on?'son':''}" role="button" tabindex="0">${t}${on?(st.sd<0?' ↓':' ↑'):''}</th>`};
@@ -346,7 +376,7 @@ function chrome(){
   $('#chips').innerHTML=PER.map(([k,t])=>{if(k==='vivo')return`<button class="chip${st.per==='vivo'?' on':''}" data-p="vivo" role="tab" aria-selected="${st.per==='vivo'}">Hoje<small>${LIVE?'ao vivo · '+esc(LIVE.ts.slice(11,16)):'ao vivo'}</small></button>`;if(k==='mes')t=st.cal==='com'?'Mês com.':'Mês fiscal';if(k==='m1')t=st.cal==='com'?'M-1 com.':'M-1 fiscal';if(k==='hoje'&&MAX<TD)t=MAX===TD-1?'Ontem':'Último dia';const[r]=range(k,MAX);let f=null,l=null;for(let d=r[0];d<=r[1];d++)if(DAYS.has(d)){if(f==null)f=d;l=d}const x0=f??r[0],x1=l??r[1];const sub=x0===x1?dm(x0):`${dm(x0)}–${dm(x1)}`;const off=!hasData(r);return`<button class="chip${st.per===k?' on':''}${off?' off':''}" data-p="${k}" role="tab" aria-selected="${st.per===k}" title="${off?'Sem venda na base para este período':''}">${t}<small>${off?'sem base':sub}</small></button>`}).join('');
   $('#calbar').innerHTML=[['com','Comercial','26 a 25 · mesmo dia da semana'],['fis','Fiscal','1 a 31 · mesma data']].map(([c,t,d])=>`<button class="cbt${st.cal===c?' on':''}" data-cal="${c}" aria-pressed="${st.cal===c}"><b>${t}</b><small>${d}</small></button>`).join('');
   document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===st.view));
-  $('#ttl').textContent=st.view==='vivo'?'AO VIVO':st.view==='reg'?'REGIONAL':st.view==='share'?'SHARE DE MARCAS':st.view==='num'?'NUMERAÇÃO':st.f.loja||'TENNISBAR';
+  $('#ttl').textContent=st.view==='reg'?'REGIONAL':st.view==='share'?'SHARE DE MARCAS':st.view==='num'?'NUMERAÇÃO':st.f.loja||'TENNISBAR';
 }
 const GROW=1.05;let _ct={};
 function lyMeta(d,cal){const[y,m,x]=ymd(d);if(cal==='com'&&m===12&&(x===24||x===25||x===31))return dn(y-1,m,x);return lydC(d,cal)}
@@ -410,10 +440,10 @@ function vLojas(){
   const rows=DB.stores.filter(s=>!exl(s.c)).map(s=>({s,k:kpi(o.st[s.c]||z())})).filter(x=>x.k.v||x.k.ct||x.k.lyv);srt(rows,x=>x.k);
   const ok=rows.filter(x=>(main(x.k)??0)>=100).length;
   return bigBlock(o,an,r,false)+sortBar()+tblK('',[[`<span class="sc">REDE</span><span class="sn">${rows.length} lojas · ${ok} ≥ 100%</span>`,T,'class="tot"']],null)+`<button class="leg" id="legB">+ LEGENDA</button>`+impact(r)+
-  tblK('lojas',rows.map(x=>[`<span class="sc">${esc(x.s.c)}</span><span class="sn">${esc(x.s.n)}</span>`,x.k,`class="click" data-l="${esc(x.s.c)}"`]),T)+
-  `<p class="note">Toque no título de uma coluna para ordenar por ela; toque de novo para inverter. Toque numa loja para abrir as vendas dela.</p><div class="upd">Período ${dmy(r[0])} a ${dmy(r[1])} · comparado a ${dmy(lyd(r[0]))} a ${dmy(lyd(r[1]))} (${st.cal==='com'?'calendário comercial':'calendário fiscal'})</div>`}
+  tblK('lojas',rows.map((x,i)=>[`<span class="rkn${i<3?' top':''}">${i+1}</span><span class="sc">${esc(x.s.c)}</span><span class="sn">${esc(x.s.n)}</span>`,x.k,`class="click" data-sd="${esc(x.s.c)}"`]),T)+
+  `<p class="note">Ranking: toque no título de qualquer coluna para ordenar por ela (toque de novo para inverter). Toque numa loja para ver os produtos vendidos no dia ou no mês.</p><div class="upd">Período ${dmy(r[0])} a ${dmy(r[1])} · comparado a ${dmy(lyd(r[0]))} a ${dmy(lyd(r[1]))} (${st.cal==='com'?'calendário comercial':'calendário fiscal'})</div>`}
 function selF(id,lbl,opts,val){return opts.length<2&&id!=='fL'?'':`<div><label for="${id}">${lbl}</label><select id="${id}"><option value="">Todas</option>${opts.map(o=>`<option value="${esc(o[0])}"${o[0]===val?' selected':''}>${esc(o[1])}</option>`).join('')}</select></div>`}
-const uniq=k=>[...new Set(DB.stores.map(s=>s[k]).filter(Boolean))].sort().map(v=>[v,v]);
+const uniq=k=>[...new Set(DB.stores.map(s=>s[k]).filter(v=>v&&v!=='Sem regional'))].sort().map(v=>[v,v]);
 function tblH(head,rows,tk){return tbl(head,rows,true,tk)}
 function dsTh(tk,i,h){const T=st.ts[tk];const on=T&&T.c===i;return`<th class="ds${on?' son':''}" data-tk="${tk}" data-ci="${i}" role="button" tabindex="0">${h}${on?(T.d<0?' ↓':' ↑'):''}</th>`}
 function tbl(head,rows,hs,tk){return`<div class="tw${hs?' fix':''}"><table${tk?` data-tk="${tk}"`:''}><thead><tr>${head.map((h,i)=>hs&&i&&KEYOF[h]?th(h):tk?dsTh(tk,i,h):`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows||`<tr><td colspan="${head.length}" class="empty">Sem dados</td></tr>`}</tbody></table></div>`}
@@ -437,7 +467,7 @@ function topBlock(){
   return`<div class="h2">D · Top 20 ${DB.hasProd?'produtos':'marca e numeração'}<span>${lbl}</span></div><div class="chips" style="padding-top:0">${chips}</div>`+tbl(['#',DB.hasProd?'Produto':'Marca · Numeração','Venda','% Venda','Peças','PM',...(DB.hasCost?['% Margem']:[]),...(DB.hasProd?['Estoque']:[])],body,false,'top20').replace('class="tw"','class="tw t20"')+(DB.hasProd?'':`<p class="note">A base atual vem por marca e numeração, sem código de produto. Com a base por SKU, este ranking passa a mostrar os produtos (código e descrição) automaticamente.</p>`)}
 function vVendas(){
   const[r,ra]=range(st.per,MAX);const o=agg(r),an=agg(ra);const T=o.tot.v||1;
-  let h=bigBlock(o,an,r)+sortBar()+`<div class="flt">${selF('fL','Loja',DB.stores.map(s=>[s.c,`${s.c} ${s.n}`]),st.f.loja)}${selF('fC','Cidade',uniq('cid'),st.f.cid)}${selF('fT','Cluster',uniq('tip'),st.f.tip)}${selF('fR','Regional',uniq('reg'),st.f.reg)}</div>`;
+  let h=exBar()+sortBar()+`<div class="flt">${selF('fL','Loja',DB.stores.map(s=>[s.c,`${s.c} ${s.n}`]),st.f.loja)}${selF('fC','Cidade',uniq('cid'),st.f.cid)}${selF('fT','Cluster',uniq('tip'),st.f.tip)}${selF('fR','Regional',uniq('reg'),st.f.reg)}</div>`;
   h+=`<div class="h2">A · Por ${DB.gen?'grupo':'linha'}</div>`+grpTbl(DB.gen?'Grupo':'Linha',o.ln,T,true);
   h+=DB.gen?`<div class="h2">B · Por grupo e gênero</div>`+grpTbl('Grupo · Gênero',o.gs,T,true):`<div class="h2">B · Por gestão</div>`+grpTbl('Gestão',o.gs,T,true);
   const est={};let hasE=false;for(const p of Object.values(DB.prods)){const q=pest(p);if(q!=null){hasE=true;est[p.mk]=(est[p.mk]||0)+q}}
@@ -447,15 +477,15 @@ function vVendas(){
   return h+`<div class="upd">Período ${dmy(r[0])} a ${dmy(r[1])}</div>`}
 function vReg(){
   const[r,ra]=range(st.per,MAX);const o=agg(r,false),an=agg(ra,false);const T=kpi(o.tot);
-  const gk=st.rgb==='tip'?'tip':'reg';const G={};for(const s of DB.stores){if(exl(s.c))continue;const k=s[gk]||(gk==='tip'?'Sem cluster':'Sem regional');const g=G[k]||(G[k]={e:z(),ss:[]});const e=o.st[s.c];g.ss.push(s);if(e)for(const f in g.e)g.e[f]+=e[f]||0}
+  const gk=st.rgb==='tip'?'tip':'reg';const G={};for(const s of DB.stores){if(exl(s.c)||!REG[s.c])continue;const k=s[gk]||(gk==='tip'?'Sem cluster':'Sem regional');const g=G[k]||(G[k]={e:z(),ss:[]});const e=o.st[s.c];g.ss.push(s);if(e)for(const f in g.e)g.e[f]+=e[f]||0}
   const rows=Object.entries(G).map(([k,g])=>({k,g,q:kpi(g.e)}));srt(rows,x=>x.q);
   const isP=true,mT=main(T),mx=Math.max(110,...rows.map(x=>main(x.q)||0));
-  const hasCl=DB.stores.some(s=>s.tip);let h=bigBlock(o,an,r,false)+sortBar()+(hasCl?`<div class="flt"><div class="full"><label>Agrupar por</label><div class="seg s3" style="grid-template-columns:repeat(2,minmax(0,1fr))">${[['reg','Regional (gestor)'],['tip','Cluster']].map(([k,t])=>`<button class="sgb${st.rgb===k?' on':''}" data-rgb="${k}">${t}</button>`).join('')}</div></div></div>`:'')+`<div class="h2">${st.rgb==='tip'?'Clusters':'Regionais'} · ${DB.hasCota?'%Meta':'%LY'}<span>linha = rede (${P(mT)})</span></div><div class="bars">${rows.map(x=>{const v=main(x.q);const c=v==null?'':v>=100?'ok':v>=95?'warn':'';return`<div class="bar"><b>${esc(x.k)}</b><div class="tr"><div class="fl ${c}" style="width:${Math.max(2,(v||0)/mx*100)}%"></div>${mT!=null?`<div class="mk" style="left:${mT/mx*100}%"></div>`:''}</div><span>${P(v)}</span></div>`}).join('')}</div>`;
+  const hasCl=DB.stores.some(s=>s.tip);let h=exBar()+sortBar()+(hasCl?`<div class="flt"><div class="full"><label>Agrupar por</label><div class="seg s3" style="grid-template-columns:repeat(2,minmax(0,1fr))">${[['reg','Regional (gestor)'],['tip','Cluster']].map(([k,t])=>`<button class="sgb${st.rgb===k?' on':''}" data-rgb="${k}">${t}</button>`).join('')}</div></div></div>`:'')+`<div class="h2">${st.rgb==='tip'?'Clusters':'Regionais'} · ${DB.hasCota?'%Meta':'%LY'}<span>linha = rede (${P(mT)})</span></div><div class="bars">${rows.map(x=>{const v=main(x.q);const c=v==null?'':v>=100?'ok':v>=95?'warn':'';return`<div class="bar"><b>${esc(x.k)}</b><div class="tr"><div class="fl ${c}" style="width:${Math.max(2,(v||0)/mx*100)}%"></div>${mT!=null?`<div class="mk" style="left:${mT/mx*100}%"></div>`:''}</div><span>${P(v)}</span></div>`}).join('')}</div>`;
   h+=tblK('reg',rows.map(x=>{const ok=x.g.ss.filter(s=>{const e=o.st[s.c];return e&&(main(kpi(e))??0)>=100}).length;return[`<span class="sc">${esc(x.k)}</span><span class="sn">${x.g.ss.length} lojas · ${ok} ≥ 100%</span>`,x.q,`class="click" data-r="${esc(x.k)}"`]}),T,st.rgb==='tip'?'Cluster':'Regional');
   const sel=st.r&&G[st.r]?st.r:rows[0]?.k;
   if(sel){const ss=G[sel].ss.map(s=>({s,k:kpi(o.st[s.c]||z())}));srt(ss,x=>x.k);
     h+=`<div class="h2">Lojas · ${esc(sel)}<span>toque ${st.rgb==='tip'?'num cluster':'numa regional'} acima para trocar</span></div>`+tblK('regl',ss.map(x=>[`<span class="sc">${esc(x.s.c)}</span><span class="sn">${esc(x.s.n)}</span>`,x.k,`class="click" data-l="${esc(x.s.c)}"`]),kpi(G[sel].e))}
-  return h+`<p class="note">Regional = gestor responsável pela loja e Cluster, conforme o cadastro de lojas. BAR 39 Guarulhos (fechada) não tem cadastro.</p><div class="upd">Período ${dmy(r[0])} a ${dmy(r[1])}</div>`}
+  return h+`<p class="note">Regional = gestor responsável pela loja (Regional 1 · Martins, Regional 2 · Lucas, Regional 3 · Diego) e Cluster = Shopping ou Rua, conforme o cadastro de lojas da área comercial (não usa o cadastro do Qlik).</p><div class="upd">Período ${dmy(r[0])} a ${dmy(r[1])}</div>`}
 const GEN=['FEMININO','MASCULINO','INFANTIL'];
 function genOf(s){const g=String(s.sb||'').toUpperCase();return GEN.includes(g)?g:(g||'OUTROS')}
 function vShare(){
@@ -487,6 +517,9 @@ function domSort(v){const pn=t=>{t=t.trim().split('\n')[0].replace(/[R$%+\s]|p\.
     rs.sort((a,b)=>{const x=pn(a.cells[T.c].innerText),y=pn(b.cells[T.c].innerText);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return-1;if(typeof x==='number'&&typeof y==='number')return T.d*(x-y);return T.d*String(x).localeCompare(String(y),'pt-BR')});
     for(const r of rs)body.appendChild(r);for(const r of tot)body.appendChild(r)}}
 const tnum=t=>{const m=String(t).match(/^\s*(\d+)/);return m?+m[1]:null};
+const VEST=['RN','PP','P','M','G','GG','XG','EG','XGG','EGG','G1','G2','G3','G4'];
+const normT=t=>{t=String(t==null?'':t).trim().toUpperCase();const m=t.match(/^(\d{2})\/(\d)$/);if(m){const a=+m[1];return a+'/'+(a+1)}return t};
+const sizeCmp=(a,b)=>{const x=tnum(a),y=tnum(b);if(x!=null&&y!=null)return x-y||a.localeCompare(b);const i=VEST.indexOf(a),j=VEST.indexOf(b);if(i>=0&&j>=0)return i-j;if(x!=null&&j>=0)return 1;if(y!=null&&i>=0)return -1;if(x!=null)return-1;if(y!=null)return 1;if(i>=0)return-1;if(j>=0)return 1;return a.localeCompare(b)};
 const genT=t=>{const n=tnum(t);if(n==null)return null;return n<=33?'INFANTIL':n<=38?'FEMININO':'MASCULINO'};
 function vNum(){if(!DB.num)return`<div class="empty">A base atual não traz numeração.</div>`;
   const[r]=range(st.per,MAX);
@@ -498,24 +531,26 @@ function vNum(){if(!DB.num)return`<div class="empty">A base atual não traz nume
     const cy=allDays.has(x.d),ly=lyDays.has(x.d);if(!cy&&!ly)continue;const e=A[x.tm]||(A[x.tm]={v:0,q:0,vc:0,ly:0,lyq:0,g});
     if(cy){e.v+=x.v;e.q+=x.q;T+=x.v;TQ+=x.q;if(cyDays.has(x.d)){e.vc+=x.v;TC+=x.v}if(g){const G=GT[g]||(GT[g]={v:0,q:0,vc:0,ly:0});G.v+=x.v;G.q+=x.q;if(cyDays.has(x.d))G.vc+=x.v}}
     if(ly){e.ly+=x.v;e.lyq+=x.q;TL+=x.v;if(g){const G=GT[g]||(GT[g]={v:0,q:0,vc:0,ly:0});G.ly+=x.v}}}
+  const Q30={};let TQ30=0;const d30=MAX-29;for(const x of DB.num){if(x.d<d30||x.d>MAX||!okS(x.l))continue;if(st.ng&&x.gr!==st.ng)continue;if(st.nm&&x.mk!==st.nm)continue;const g=x.g||genT(x.tm);if(st.ngen&&g!==st.ngen)continue;if(st.nch&&(st.nch==='sem'?x.ch:!x.ch))continue;Q30[x.tm]=(Q30[x.tm]||0)+x.q;TQ30+=x.q}
   const EQ={};let TE=0;if(DB.numE)for(const x of DB.numE){if(!okS(x.l))continue;if(st.ng&&x.gr!==st.ng)continue;if(st.nm&&x.mk!==st.nm)continue;const g=x.g||genT(x.tm);if(st.ngen&&g!==st.ngen)continue;if(st.nch&&(st.nch==='sem'?x.ch:!x.ch))continue;EQ[x.tm]=(EQ[x.tm]||0)+x.q;TE+=x.q}
-  const nD=allDays.size||1;const cob=(e,q)=>q>0?e/(q/nD*30):null;const cobT=c=>c==null?'—':nf1.format(c);const cobC=c=>c==null?'':c>6?'bad':c<1?'warn':'';
-  const keys=Object.keys(A).filter(k=>A[k].v>0||A[k].q>0).sort((a,b)=>{const x=tnum(a),y=tnum(b);if(x!=null&&y!=null)return x-y||a.localeCompare(b);if(x!=null)return-1;if(y!=null)return 1;return a.localeCompare(b)});
-  const regs=[...new Set(DB.stores.map(s=>s.reg))].sort(),mks=[...new Set(DB.num.map(x=>x.mk))].sort(),grs=[...new Set(DB.num.map(x=>x.gr))].sort();
+  const nD=allDays.size||1;const cob=(e,k)=>{if(!(e>0))return null;const q=k==null?TQ30:(Q30[k]||0);return q>0?e/q:Infinity};const cobT=c=>c==null?'—':c===Infinity?'sem venda':nf1.format(c);const cobC=c=>c==null?'':c>6?'bad':c<1?'warn':'';const gl=st.ng==='CONFECÇÃO'?'Tamanho':st.ng==='CALÇADOS'?'Numeração':'Tamanho / numeração';
+  for(const k of Object.keys(EQ))if(!A[k]&&EQ[k]>=1)A[k]={v:0,q:0,vc:0,ly:0,lyq:0,g:null};const keys=Object.keys(A).filter(k=>A[k].v>0||A[k].q>0||(EQ[k]||0)>=1).sort(sizeCmp);
+  const regs=[...new Set(DB.stores.map(s=>s.reg))].filter(r=>r!=='Sem regional').sort(),mks=[...new Set(DB.num.map(x=>x.mk))].sort(),grs=[...new Set(DB.num.map(x=>x.gr))].sort();
   const opt=(arr,val,all)=>`<option value="">${all}</option>`+arr.map(v=>`<option value="${esc(v)}"${v===val?' selected':''}>${esc(v)}</option>`).join('');
   const stores=DB.stores.filter(s=>!exl(s.c)&&(!st.nr||s.reg===st.nr));
-  let h=exBar()+`<div class="flt"><div><label for="nr">Regional</label><select id="nr">${opt(regs,st.nr,'Todas')}</select></div><div><label for="fL">Loja</label><select id="fL"><option value="">Todas</option>${stores.map(s=>`<option value="${esc(s.c)}"${s.c===st.f.loja?' selected':''}>${esc(s.c+' '+s.n)}</option>`).join('')}</select></div><div><label for="nm">Marca</label><select id="nm">${opt(mks,st.nm,'Todas')}</select></div><div><label for="ng">Grupo</label><select id="ng">${opt(grs,st.ng,'Todos')}</select></div><div class="full"><label>Gênero</label><div class="seg">${['',...GEN].map(g=>`<button class="sgb${st.ngen===g?' on':''}" data-ngen="${g||'all'}">${g?g[0]+g.slice(1).toLowerCase():'Todos'}</button>`).join('')}</div></div><div class="full"><label>Chinelos</label><div class="seg s3">${[['','Com chinelos'],['sem','Sem chinelos'],['so','Só chinelos']].map(([k,t])=>`<button class="sgb${st.nch===k?' on':''}" data-nch="${k||'all'}">${t}</button>`).join('')}</div></div></div>`;
+  let h=exBar()+`<div class="flt"><div><label for="nr">Regional</label><select id="nr">${opt(regs,st.nr,'Todas')}</select></div><div><label for="fL">Loja</label><select id="fL"><option value="">Todas</option>${stores.map(s=>`<option value="${esc(s.c)}"${s.c===st.f.loja?' selected':''}>${esc(s.c+' '+s.n)}</option>`).join('')}</select></div><div><label for="nm">Marca</label><select id="nm">${opt(mks,st.nm,'Todas')}</select></div><div class="full"><label>Grupo</label><div class="seg">${[['CALÇADOS','Calçados'],['CONFECÇÃO','Vestuário'],['ACESSORIOS','Acessórios'],['','Todos']].map(([k,t])=>`<button class="sgb${st.ng===k?' on':''}" data-ngr="${k||'all'}">${t}</button>`).join('')}</div></div><div class="full"><label>Gênero</label><div class="seg">${['',...GEN].map(g=>`<button class="sgb${st.ngen===g?' on':''}" data-ngen="${g||'all'}">${g?g[0]+g.slice(1).toLowerCase():'Todos'}</button>`).join('')}</div></div>${(!st.ng||st.ng==='CALÇADOS')?`<div class="full"><label>Chinelos</label><div class="seg s3">${[['','Com chinelos'],['sem','Sem chinelos'],['so','Só chinelos']].map(([k,t])=>`<button class="sgb${st.nch===k?' on':''}" data-nch="${k||'all'}">${t}</button>`).join('')}</div></div>`:''}</div>`;
   if(!allDays.size)h+=`<div class="empty">Sem venda neste período.</div>`;
   const lyP=e=>e.ly>0?e.vc/e.ly*100:null;const part=cyDays.size<allDays.size;
   const mx=Math.max(1,...keys.map(k=>Math.max(TQ?A[k].q/TQ*100:0)));
   const TLQ=keys.reduce((a,k)=>a+A[k].lyq,0);const mx2=Math.max(mx,...keys.map(k=>TLQ?A[k].lyq/TLQ*100:0));
-  h+=`<div class="h2">Curva de grade · % das peças<span>${r[0]===r[1]?dmy(r[0]):dm(r[0])+' a '+dmy(r[1])}</span></div><div class="bars sh"><div class="lg"><i class="ks"></i>${ymd(r[0])[0]} <i class="kr"></i>${ymd(lydC(r[0],st.cal))[0]}</div>${keys.filter(k=>tnum(k)!=null).map(k=>{const e=A[k],a=TQ?e.q/TQ*100:0,b=TLQ?e.lyq/TLQ*100:0;return`<div class="sb2"><b>${esc(k)}</b><div><div class="tr"><div class="fl ks" style="width:${a/mx2*100}%"></div></div><div class="tr"><div class="fl kr" style="width:${b/mx2*100}%"></div></div></div><span>${P(a)}%<br>${P(b)}%</span></div>`}).join('')||'<div class="empty">Sem venda</div>'}</div>`;
-  const body=keys.map(k=>{const e=A[k];const l=lyP(e);return`<tr><td class="t"><span class="sc">${esc(k)}</span></td><td>${R$(e.v)}</td><td>${P(T?e.v/T*100:null)}</td><td>${nf0.format(e.q)}</td><td>${P(TQ?e.q/TQ*100:null)}</td><td>${e.ly?R$(e.ly):'—'}</td><td class="${cls(l)}">${P(l)}</td><td>${e.q>0?R$(e.v/e.q):'—'}</td><td>${nf0.format(Math.round(EQ[k]||0))}</td><td class="${cobC(cob(EQ[k]||0,e.q))}">${cobT(cob(EQ[k]||0,e.q))}</td></tr>`}).join('');
+  const ck=keys.filter(k=>(st.ng==='CALÇADOS'?tnum(k)!=null&&!/\//.test(k):k!=='UN'||st.ng==='ACESSORIOS')&&((TQ?A[k].q/TQ:0)+(TE?(EQ[k]||0)/TE:0))>=0.001);const mx3=Math.max(mx2,...ck.map(k=>TE?(EQ[k]||0)/TE*100:0));
+  h+=`<div class="h2">Curva de grade · ${gl.toLowerCase()}<span>${r[0]===r[1]?dmy(r[0]):dm(r[0])+' a '+dmy(r[1])}</span></div><div class="bars sh"><div class="lg"><i class="ks"></i>venda ${ymd(r[0])[0]} <i class="kr"></i>venda ${ymd(lydC(r[0],st.cal))[0]} <i class="ke"></i>estoque atual</div>${ck.map(k=>{const e=A[k],a=TQ?e.q/TQ*100:0,b=TLQ?e.lyq/TLQ*100:0,c=TE?(EQ[k]||0)/TE*100:0;return`<div class="sb2"><b>${esc(k)}</b><div><div class="tr"><div class="fl ks" style="width:${a/mx3*100}%"></div></div><div class="tr"><div class="fl kr" style="width:${b/mx3*100}%"></div></div><div class="tr"><div class="fl ke" style="width:${c/mx3*100}%"></div></div></div><span>${P(a)}%<br>${P(b)}%<br>${P(c)}%</span></div>`}).join('')||'<div class="empty">Sem venda</div>'}</div>`;
+  const body=keys.map(k=>{const e=A[k];const l=lyP(e);const es=EQ[k]||0,cb=cob(es,k);const dif=TQ&&TE?(es/TE-e.q/TQ)*100:null;return`<tr><td class="t"><span class="sc">${esc(k)}</span></td><td>${R$(e.v)}</td><td>${P(T?e.v/T*100:null)}</td><td>${nf0.format(e.q)}</td><td>${P(TQ?e.q/TQ*100:null)}</td><td>${e.ly?R$(e.ly):'—'}</td><td class="${cls(l)}">${P(l)}</td><td>${e.q>0?R$(e.v/e.q):'—'}</td><td>${nf0.format(Math.round(es))}</td><td>${P(TE?es/TE*100:null)}</td><td class="${dif==null?'':dif>3?'bad':dif<-3?'warn':''}">${dif==null?'—':(dif>0?'+':'')+nf1.format(dif)}</td><td>${nf0.format(Math.round(Q30[k]||0))}</td><td class="${cobC(cb)}">${cobT(cb)}</td></tr>`}).join('');
   const tl=TL>0?TC/TL*100:null;
-  h+=`<div class="h2">Venda por numeração<span>toque no título para ordenar</span></div>`+tbl(['Numeração','Venda','% Venda','Peças','% Peças','Venda LY','%LY','PM','Estoque','Cobertura (meses)'],body+(keys.length?`<tr class="tot"><td class="t">Total</td><td>${R$(T)}</td><td>100,00</td><td>${nf0.format(TQ)}</td><td>100,00</td><td>${R$(TL)}</td><td class="${cls(tl)}">${P(tl)}</td><td>${TQ?R$(T/TQ):'—'}</td><td>${nf0.format(Math.round(TE))}</td><td class="${cobC(cob(TE,TQ))}">${cobT(cob(TE,TQ))}</td></tr>`:''),false,'num').replace('class="tw"','class="tw fix"');
+  h+=`<div class="h2">Venda e estoque por ${gl.toLowerCase()}<span>toque no título para ordenar</span></div>`+tbl([gl,'Venda','% Venda','Peças','% Peças','Venda LY','%LY','PM','Estoque','% Estoque','Estoque − venda (p.p.)','Peças 30 dias','Cobertura (meses)'],body+(keys.length?`<tr class="tot"><td class="t">Total</td><td>${R$(T)}</td><td>100,00</td><td>${nf0.format(TQ)}</td><td>100,00</td><td>${R$(TL)}</td><td class="${cls(tl)}">${P(tl)}</td><td>${TQ?R$(T/TQ):'—'}</td><td>${nf0.format(Math.round(TE))}</td><td>100,00</td><td></td><td>${nf0.format(Math.round(TQ30))}</td><td class="${cobC(cob(TE,null))}">${cobT(cob(TE,null))}</td></tr>`:''),false,'num').replace('class="tw"','class="tw fix"');
   if(!st.ngen){const gb=GEN.map(g=>{const G=GT[g]||{v:0,q:0,vc:0,ly:0};const tg=Object.values(GT).reduce((a,b)=>a+b.v,0),tq=Object.values(GT).reduce((a,b)=>a+b.q,0);const l=G.ly>0?G.vc/G.ly*100:null;return`<tr><td class="t">${g[0]+g.slice(1).toLowerCase()}</td><td>${R$(G.v)}</td><td>${P(tg?G.v/tg*100:null)}</td><td>${nf0.format(G.q)}</td><td>${P(tq?G.q/tq*100:null)}</td><td class="${cls(l)}">${P(l)}</td></tr>`}).join('');
     h+=`<div class="h2">Gênero</div>`+tbl(['Gênero','Venda','% Venda','Peças','% Peças','%LY'],gb,false,'numg')}
-  h+=`<p class="note">Gênero do produto pelo cadastro, corrigido pelo nome quando ele diz o gênero (infantil, unissex, feminino, masculino). Calçado feminino fica feminino até o 39; do 40 para cima vai para masculino. Unissex de calçados pela numeração: até 33 infantil, 34 a 38 feminino, 39 para cima masculino. Calçado cadastrado como masculino vendido até o 37 vai para feminino (34 a 37) ou infantil (até 33); masculino 38 continua masculino. Chinelos = tipo de produto Chinelo (dedo e gáspea) ou nome que começa com Chinelo; grades duplas (39/40) são chinelos. ${part?'Dias sem par no ano anterior ficam fora do %LY. ':''}Período: o mesmo dos botões do topo.</p><p class="note">Estoque: posição atual da base (dezembro), com os mesmos filtros. Cobertura em meses = estoque ÷ peças vendidas no período, projetadas para 30 dias (${nD} ${nD===1?'dia':'dias'} de venda no período). Acima de 6 meses em vermelho; abaixo de 1 mês em amarelo. O total de estoque inclui numerações sem venda no período.</p>`;
+  h+=`<p class="note">Gênero do produto pelo cadastro, corrigido pelo nome quando ele diz o gênero (infantil, unissex, feminino, masculino). Calçado feminino fica feminino até o 39; do 40 para cima vai para masculino. Unissex de calçados pela numeração: até 33 infantil, 34 a 38 feminino, 39 para cima masculino. Calçado cadastrado como masculino vendido até o 37 vai para feminino (34 a 37) ou infantil (até 33); masculino 38 continua masculino. Chinelos = tipo de produto Chinelo (dedo e gáspea) ou nome que começa com Chinelo; grades duplas (39/40) são chinelos. ${part?'Dias sem par no ano anterior ficam fora do %LY. ':''}Período: o mesmo dos botões do topo.</p><p class="note">Estoque: posição atual do Qlik (última recarga da base), com os mesmos filtros. Cobertura em meses = estoque ÷ peças vendidas nos últimos 30 dias (${dm(d30)} a ${dmy(MAX)}), igual para qualquer período escolhido. Acima de 6 meses em vermelho; abaixo de 1 mês em amarelo; "sem venda" = tem estoque e não vendeu nos 30 dias. Estoque − venda = participação do tamanho no estoque menos a participação nas peças vendidas no período: positivo (vermelho, acima de 3 p.p.) indica excesso relativo; negativo (amarelo) indica falta relativa. Grades com barra (39/40) são chinelos e ficam fora do gráfico.</p>`;
   return h}
 
 /* ---------- ao vivo (robô de tempo real) ---------- */
@@ -525,23 +560,30 @@ async function getLive(force){
   if(!LK){LIVEMSG='O tempo real ainda não foi ativado nesta base.';LIVE=null;return}
   if(!force&&LIVE&&Date.now()-LIVEAT<60000)return;
   LIVEAT=Date.now();
-  try{const GH='plannertecnologia/tennisbar-aovivo',t=Date.now();let r=null;
-    for(const [u,o] of [['https://raw.githubusercontent.com/'+GH+'/main/live.enc.json?t='+t,{cache:'no-store'}],['https://api.github.com/repos/'+GH+'/contents/live.enc.json?t='+t,{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}}],['live.enc.json?t='+t,{cache:'no-store'}]]){
-      try{const x=await fetch(u,o);if(x.ok){r=x;break}}catch(_){}}
-    if(!r){LIVE=null;LIVEMSG='O robô de tempo real ainda não publicou dados.';return}
-    const e=await r.json();const kb=b64(LK);
+  const dec=async e=>{const kb=b64(LK);
     const ek=await crypto.subtle.importKey('raw',kb.slice(0,32),{name:'AES-CBC'},false,['decrypt']);
     const mk=await crypto.subtle.importKey('raw',kb.slice(32,64),{name:'HMAC',hash:'SHA-256'},false,['verify']);
     const iv=b64(e.iv),ct=b64(e.ct);const msg=new Uint8Array(iv.length+ct.length);msg.set(iv);msg.set(ct,iv.length);
     if(!await crypto.subtle.verify('HMAC',mk,b64(e.mac),msg))throw new Error('mac');
     let pt=await crypto.subtle.decrypt({name:'AES-CBC',iv},ek,ct);
     pt=await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-    LIVE=JSON.parse(new TextDecoder().decode(pt));LIVEMSG=''}
+    return JSON.parse(new TextDecoder().decode(pt))};
+  const idade=o=>{const m=/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)/.exec(o&&o.ts||'');return m?(Date.now()-new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]))/60000:1e9};
+  try{const GH='plannertecnologia/tennisbar-aovivo',t=Date.now();let best=null;
+    const fontes=[['https://raw.githubusercontent.com/'+GH+'/main/live.enc.json?t='+t,{cache:'no-store'}],['https://api.github.com/repos/'+GH+'/contents/live.enc.json?t='+t,{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}}],['live.enc.json?t='+t,{cache:'no-store'}]];
+    for(const [u,o] of fontes){
+      try{const x=await fetch(u,o);if(!x.ok)continue;const d=await dec(await x.json());if(!best||idade(d)<idade(best))best=d;if(idade(best)<=8)break}catch(_){}}
+    if(!best){LIVE=null;LIVEMSG='O robô de tempo real ainda não publicou dados.';return}
+    LIVE=best;LIVEMSG=''}
   catch(x){LIVE=null;LIVEMSG='Não foi possível abrir os dados ao vivo.'}}
-setInterval(async()=>{if(KEY&&(st.view==='vivo'||(st.view==='lojas'&&st.per==='vivo'))&&!document.hidden){await getLive(true);const y=scrollY;render();scrollTo(0,y)}},300000);
+function tempoDesde(txt){const m=/^(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d)(?::(\d\d))?/.exec(txt||'');if(!m)return null;return Math.max(0,(Date.now()-new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0)))/1000)}
+function fmtDur(s){s=Math.round(s);if(s<60)return s+' s';const m=Math.floor(s/60),r=s%60;if(m<60)return m+' min '+String(r).padStart(2,'0')+' s';const h=Math.floor(m/60);return h+' h '+(m%60)+' min'}
+setInterval(()=>{for(const el of document.querySelectorAll('.lv-upd')){const a=tempoDesde(el.dataset.ts),p=tempoDesde(el.dataset.pub);if(a==null){el.textContent='';continue}
+  el.textContent='Venda atualizada há '+fmtDur(a)+' (Qlik das '+el.dataset.ts.slice(11,16)+')'+(p!=null?' · robô conferiu há '+fmtDur(p):'');el.classList.toggle('velho',a>1500)}},1000);
+setInterval(async()=>{if(KEY&&st.per==='vivo'&&!document.hidden){await getLive(true);const y=scrollY;render();scrollTo(0,y)}},300000);
 document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&KEY&&(st.per==='vivo'||st.view==='vivo')&&Date.now()-LIVEAT>120000){await getLive(true);render()}});
 function vVivo(){
-  if(!LIVE)return`<div class="empty">${esc(LIVEMSG||'Carregando a venda de hoje…')}<br><br>A venda de hoje é publicada pelo robô a cada 15 minutos.<br><br><button class="chip on" data-p="hoje">Ver ${MAX===dn(new Date().getFullYear(),new Date().getMonth()+1,new Date().getDate())-1?'ontem':dmy(MAX)}</button></div>`;
+  if(!LIVE)return`<div class="empty">${esc(LIVEMSG||'Carregando a venda de hoje…')}<br><br>A venda de hoje é publicada pelo robô a cada 5 minutos.<br><br><button class="chip on" data-p="hoje">Ver ${MAX===dn(new Date().getFullYear(),new Date().getMonth()+1,new Date().getDate())-1?'ontem':dmy(MAX)}</button></div>`;
   const H=dnS(LIVE.hoje),D=H,L=lydC(D,st.cal),isT=D===H;
   const hh=+LIVE.ts.slice(11,13),mm=+LIVE.ts.slice(14,16),ch=isT?hh:99,fr=isT?mm/60:0;
   const z=()=>({v:0,q:0,c:0,lc:0,lf:0}),by={},hr={};
@@ -560,35 +602,57 @@ function vVivo(){
   const pm=M?T.v/M*100:null,pl=T.lc?T.v/T.lc*100:null,pp=M?pj(T)/M*100:null;
   const c0=pm==null?'':pm>=100?'ok':pm>=95?'warn':'bad';
   const age=(Date.now()-new Date(LIVE.ts.replace(' ','T')+':00').getTime())/6e4;
-  const fresh=isT&&age>25&&hh<23?`<div class="lv-warn">Última atualização há ${Math.round(age)} min. O robô atualiza a cada 15 minutos, conforme o Qlik recarrega.</div>`:'';
+  const fresh=isT&&age>25&&hh<23?`<div class="lv-warn">Última atualização há ${Math.round(age)} min. O robô atualiza a cada 5 minutos, conforme o Qlik recarrega.</div>`:'';
   
   const kp=(t,v,sub)=>`<div class="lv-k"><span>${t}</span><b>${v}</b>${sub?`<small>${sub}</small>`:''}</div>`;
   const hs=[];for(let h=8;h<=22;h++)hs.push(h);const mx=Math.max(1,...hs.map(h=>Math.max(hr[h]?.t||0,hr[h]?.l||0)));
   const bw=340/hs.length;const svg=`<svg viewBox="0 0 340 150" class="lv-ch" role="img" aria-label="Venda por hora">${hs.map((h,i)=>{const t=hr[h]?.t||0,l=hr[h]?.l||0,x=i*bw;const ht=t/mx*118,hl=l/mx*118;return`<rect x="${x+2}" y="${126-hl}" width="${bw/2-2}" height="${hl}" fill="#c9cbd8" rx="2"/><rect x="${x+bw/2}" y="${126-ht}" width="${bw/2-2}" height="${ht}" fill="#3d5afe" rx="2"/><text x="${x+bw/2}" y="142" text-anchor="middle" font-size="9" fill="#62647a">${h}h</text>`}).join('')}</svg><div class="lv-lg"><i style="background:#3d5afe"></i>${dmy(D)} <i style="background:#c9cbd8"></i>${dmy(L)} (${st.cal==='com'?'mesmo dia da semana':'mesma data'})</div>`;
-  rows.sort((a,b)=>((b.m?b.o.v/b.m:0)-(a.m?a.o.v/a.m:0)));
+  const VK={v:x=>x.o.v,pm:x=>x.m?x.o.v/x.m:null,pl:x=>x.o.lc?x.o.v/x.o.lc:null,pj:x=>pj(x.o),pf:x=>pfm(x.l),c:x=>x.o.c,tk:x=>x.o.c?x.o.v/x.o.c:null,pa:x=>x.o.c?x.o.q/x.o.c:null};
+  const vs=VK[st.vs]?st.vs:'v',vd=st.vd||-1;rows.sort((a,b)=>{const x=VK[vs](a),y=VK[vs](b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return-1;return vd*(x-y)});
   const ok=rows.filter(x=>x.m&&x.o.v>=x.m).length;
-  const tr=x=>{const o=x.o,p1=x.m?o.v/x.m*100:null,p2=o.lc?o.v/o.lc*100:null;return`<tr><td><span class="sc">${esc(x.l)}</span><span class="sn">${esc(NM[x.l]||'')}</span></td><td class="${cls(p1)}">${R$(o.v)}</td><td class="${cls(p1)}">${P(p1)}</td><td class="${cls(p2)}">${P(p2)}</td>${isT?`<td>${R$(pj(o))}</td>`:''}<td>${P(pfm(x.l))}</td><td>${nf0.format(o.c)}</td><td>${o.c?R$(o.v/o.c):'—'}</td><td>${o.c?nf2.format(o.q/o.c):'—'}</td></tr>`};
-  const head=['Loja','Venda','%Meta dia',isT?'%LY até a hora':'%LY',...(isT?['Proj. dia']:[]),'% Fem. mês','Cupons','Ticket','PA'];
+  const tr=(x,i)=>{const o=x.o,p1=x.m?o.v/x.m*100:null,p2=o.lc?o.v/o.lc*100:null;return`<tr${x.l==='REDE'?'':` class="click" data-sd="${esc(x.l)}"`}><td>${x.l==='REDE'?'':`<span class="rkn${i<=3?' top':''}">${i}</span>`}<span class="sc">${esc(x.l)}</span><span class="sn">${esc(NM[x.l]||'')}</span></td><td class="${cls(p1)}">${R$(o.v)}</td><td class="${cls(p1)}">${P(p1)}</td><td class="${cls(p2)}">${P(p2)}</td>${isT?`<td>${R$(pj(o))}</td>`:''}<td>${P(pfm(x.l))}</td><td>${nf0.format(o.c)}</td><td>${o.c?R$(o.v/o.c):'—'}</td><td>${o.c?nf2.format(o.q/o.c):'—'}</td></tr>`};
+  const HK=[['Loja',''],['Venda','v'],['%Meta dia','pm'],[isT?'%LY até a hora':'%LY','pl'],...(isT?[['Proj. dia','pj']]:[]),['% Fem. mês','pf'],['Cupons','c'],['Ticket','tk'],['PA','pa']];
+  const head=HK.map(([t,k])=>k?`<span class="vsh${k===vs?' on':''}" data-vs="${k}">${t}${k===vs?(vd<0?' ↓':' ↑'):''}</span>`:t);
   const tot={l:'REDE',o:T,m:M};NM.REDE=`${rows.length} lojas · ${ok} ≥ 100%`;
-  return exBar()+fresh+`<div class="big ${c0}">${P(pm)}%</div><div class="ant">da meta do dia ${dmy(D)}${isT?` · até ${LIVE.ts.slice(11,16)}`:' · dia fechado'}</div>
+  return exBar()+(isT?`<div class="lv-upd" data-ts="${esc(LIVE.ts||'')}" data-pub="${esc(LIVE.pub||'')}"></div>`:'')+`<div class="big ${c0}">${P(pm)}%</div><div class="ant">da meta do dia ${dmy(D)}${isT?` · até ${LIVE.ts.slice(11,16)}`:' · dia fechado'}</div>
   <div class="lv-grid">${kp('Venda',`R$ ${R$(T.v)}`,M?`meta R$ ${R$(M)}`:'')}${kp(isT?'Contra 2025 até a mesma hora':'Contra 2025',`${P(pl)}%`,`LY R$ ${R$(isT?T.lc:T.lf)}`)}${isT?kp('Projeção do dia',`R$ ${R$(pj(T))}`,pp!=null?`${P(pp)}% da meta`:''):''}${kp('Cupons',nf0.format(T.c),`ticket R$ ${T.c?R$(T.v/T.c):'—'} · PA ${T.c?nf2.format(T.q/T.c):'—'}`)}</div>
   <div class="h2">Venda por hora <span>R$ por hora</span></div><div class="lv-box">${svg}</div>
-  ${tbl(head,[tot,...rows].map(tr).join('').replace('<tr>','<tr class="tot">'),false,null)}
-  <p class="note">Projeção do dia = venda até agora × curva de venda do mesmo dia de 2025.${lyEst?' A venda de 2025 por hora é estimada pela curva típica do dia da semana, a partir do total do dia em 2025.':''} % Fem. mês = participação do feminino na venda da loja no mês até ontem (o tempo real não traz gênero). Meta conforme a opção escolhida na tela Lojas. Venda líquida (valor pago), peças líquidas de troca e cupons de venda.</p><div class="upd">Ao vivo · atualizado em ${esc(LIVE.ts.slice(8,10)+'/'+LIVE.ts.slice(5,7)+' às '+LIVE.ts.slice(11,16))} · atualização automática a cada 10 minutos</div>`}
+  ${tbl(head,[tot,...rows].map(tr).join('').replace('<tr>','<tr class="tot">'),false,null)}<p class="note">Ranking: toque no título de uma coluna para ordenar. Toque numa loja para ver os produtos vendidos hoje ou no mês.</p>
+  <p class="note">Projeção do dia = venda até agora × curva de venda do mesmo dia de 2025.${lyEst?' A venda de 2025 por hora é estimada pela curva típica do dia da semana, a partir do total do dia em 2025.':''} % Fem. mês = participação do feminino na venda da loja no mês até ontem (o tempo real não traz gênero). Meta conforme a opção escolhida na tela Lojas. Venda bruta dos cupons de venda (sem trocas).</p>`}
 
-function render(){if(DB){const[r]=range(st.per,MAX);const CS=compSet(r[0],r[1],st.cal);DB.partial=CS.miss.length>0&&CS.cy.size>0}chrome();const v=$('#view');v.innerHTML=st.view==='vendas'?vVendas():st.view==='reg'?vReg():st.view==='share'?vShare():st.view==='num'?vNum():st.view==='vivo'?vVivo():(st.per==='vivo'?vVivo():vLojas());$('#chips').style.display=st.view==='vivo'?'none':'';if(st.per==='vivo'&&st.view!=='lojas'&&st.view!=='vivo')v.insertAdjacentHTML('afterbegin','<p class="warnl">Ao vivo só na tela Lojas. Aqui os números são da base até '+dmy(MAX)+'.</p>');domSort(v);for(const h of v.querySelectorAll('th.son')){const w=h.closest('.tw'),f=h.parentNode.firstElementChild;const x=h.offsetLeft+h.offsetWidth-w.clientWidth;w.scrollLeft=x>0?x+8:0}}
+function render(){if(DB){const[r]=range(st.per,MAX);const CS=compSet(r[0],r[1],st.cal);DB.partial=CS.miss.length>0&&CS.cy.size>0}chrome();const v=$('#view');v.innerHTML=st.view==='vendas'?vVendas():st.view==='reg'?vReg():st.view==='share'?vShare():st.view==='num'?vNum():(st.per==='vivo'?vVivo():vLojas());$('#chips').style.display='';if(st.per==='vivo'&&(st.view==='share'||st.view==='num'))v.insertAdjacentHTML('afterbegin','<p class="warnl">Ao vivo nas telas Lojas, Linhas e Regional. Aqui os números são da base até '+dmy(MAX)+'.</p>');else if(st.per==='vivo'&&st.view!=='lojas'&&LIVE&&LIVE.p&&LIVE.p.length)v.insertAdjacentHTML('afterbegin',`<div class="lv-upd" data-ts="${esc(LIVE.ts||'')}" data-pub="${esc(LIVE.pub||'')}"></div>`);else if(st.per==='vivo'&&st.view!=='lojas')v.insertAdjacentHTML('afterbegin','<p class="warnl">A venda de hoje por produto ainda não chegou do robô. Aqui os números são de '+dmy(MAX)+'.</p>');domSort(v);for(const h of v.querySelectorAll('th.son')){const w=h.closest('.tw'),f=h.parentNode.firstElementChild;const x=h.offsetLeft+h.offsetWidth-w.clientWidth;w.scrollLeft=x>0?x+8:0}}
 
 const shoe='<svg viewBox="0 0 200 100"><path d="M18 70c0-14 10-22 22-26l30-10c8-3 14-12 20-20 4 6 12 12 24 14 10 2 18 8 26 16 12 12 30 12 42 18 8 4 8 14 0 16H26c-6 0-8-3-8-8z" fill="#ececec" stroke="#222" stroke-width="3"/><path d="M14 78h172" stroke="#ff5a1f" stroke-width="8" stroke-linecap="round"/><path d="M70 40l10 8M80 34l10 8M90 28l10 8" stroke="#222" stroke-width="3" stroke-linecap="round"/></svg>';
 function prod(c){const td=st.td==='acum'||!st.td?null:+st.td;const[y,m]=ymd(MAX);const r=td?[td,td]:[dn(y,m,1),MAX];const o=agg(r);const e=o.pr[c]||z();const p=DB.prods[c]||{};const k=kpi(e);const q=pest(p);
   const byS=Object.entries(p.est||{}).filter(([l,v])=>v&&okStore(l)).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([l,v])=>`${esc(l)}: ${nf0.format(v)}`).join(' · ');
   $('#pBox').innerHTML=`<h3 id="pT">${esc(p.ds||c)}</h3><dl><dt>Código</dt><dd>${esc(p.cod||c)}${p.ref&&p.ref!==p.cod?` · ref. ${esc(p.ref)}`:''}</dd><dt>Marca</dt><dd>${esc(p.mk||'—')}</dd><dt>Grupo</dt><dd>${esc(p.ln||'—')} · ${p.sb==='UNISSEX'?'gênero pela numeração vendida (até 38 feminino, 39+ masculino)':esc(p.sb||'')}</dd><dt>Cor</dt><dd>${esc(p.corn||p.cor||'—')}</dd><dt>Período</dt><dd>${r[0]===r[1]?dmy(r[0]):dm(r[0])+' a '+dmy(r[1])}${st.f.loja?' · '+esc(st.f.loja):''}</dd><dt>Venda</dt><dd>R$ ${R$(e.v)} · ${nf0.format(e.q)} peças</dd><dt>Preço médio</dt><dd>${k.pm==null?'—':'R$ '+nf2.format(k.pm)}</dd><dt>Margem</dt><dd>${k.m==null?'—':P(k.m)+'% · R$ '+R$(e.v-e.c)}</dd><dt>Estoque atual</dt><dd>${q==null?'—':nf0.format(q)+' peças'}</dd>${byS?`<dt>Por loja</dt><dd style="font-size:13px">${byS}</dd>`:''}</dl><button class="btn back" data-close>Voltar</button>`;
   open('#mProd')}
+function storeDet(code,mode){const s=DB.sm[code]||{n:''};const sv=st.f;st.f={loja:code,cid:'',tip:'',reg:''};
+  let r;if(mode==='mes')r=[mStart(MAX),MAX];else r=range(st.per,MAX)[0];
+  const perOld=st.per;if(mode==='mes'&&st.per==='vivo')st.per='mes';
+  const o=agg(r,true);st.per=perOld;st.f=sv;const e=o.st[code]||z();const k=kpi(e);
+  const lbl=mode==='mes'?`${mLbl()} · ${dm(r[0])} a ${dmy(r[1])}`:(o.live?`Hoje ${dmy(r[0])} · até ${LIVE.ts.slice(11,16)}`:(r[0]===r[1]?dmy(r[0]):`${dm(r[0])} a ${dmy(r[1])}`));
+  const T=e.v||1;const pr=Object.entries(o.pr).filter(([p,x])=>x.v>0).sort((a,b)=>b[1].v-a[1].v);
+  const rowsP=pr.slice(0,60).map(([p,x],i)=>{const d=DB.prods[p]||{};const es=d.est&&d.est[code]!=null?nf0.format(d.est[code]):'—';const cn=(d.corn||d.cor||'');
+    return`<tr class="click" data-p="${esc(p)}"><td class="rk">${i+1}</td><td class="t"><span class="sc">${esc(d.ds||p)}</span><span class="sn">${esc(d.mk||'')} · ${esc(d.cod||'')} · ${esc(cn.length>20?cn.slice(0,19)+'…':cn)}</span></td><td>${R$(x.v)}</td><td>${P(x.v/T*100)}</td><td>${nf0.format(x.q)}</td><td>${x.q>0?R$(x.v/x.q):'—'}</td><td>${P(x.v?(x.v-x.c)/x.v*100:null)}</td><td>${es}</td></tr>`}).join('');
+  const gr=Object.entries(o.ln).filter(([g,x])=>x.v>0).sort((a,b)=>b[1].v-a[1].v).map(([g,x])=>`<span class="gpill"><b>${esc(g)}</b> R$ ${R$(x.v)} · ${P(x.v/T*100)}%</span>`).join('');
+  const kc=(t,v,sub)=>`<div class="lv-k"><span>${t}</span><b>${v}</b>${sub?`<small>${sub}</small>`:''}</div>`;
+  $('#pBox').innerHTML=`<div class="sdh"><div><h3 id="pT">${esc(code)} · ${esc(s.n||'')}</h3><small>${esc(s.reg||'')}</small></div><button class="btn back sdx" data-close aria-label="Fechar">✕</button></div>
+  <div class="seg s3 sdseg" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="sgb${mode!=='mes'?' on':''}" data-sd="${esc(code)}" data-sdm="per">${st.per==='vivo'?'Hoje':'Período escolhido'}</button><button class="sgb${mode==='mes'?' on':''}" data-sd="${esc(code)}" data-sdm="mes">${mLbl()}</button></div>
+  <div class="upd" style="margin:6px 0 10px">${lbl}</div>
+  <div class="lv-grid">${kc('Venda','R$ '+R$(e.v),k.ct?`meta R$ ${R$(k.ct)} · ${P(k.pc)}%`:'')}${kc(o.live?'Contra 2025 até a hora':'Contra o ano anterior',k.ly==null?'—':P(k.ly)+'%',k.lyv?'LY R$ '+R$(k.lyv):'')}${kc('Peças',nf0.format(e.q),k.pm==null?'':'PM R$ '+R$(k.pm))}${kc('Margem',k.m==null?'—':P(k.m)+'%',e.v?'R$ '+R$(e.v-e.c):'')}</div>
+  ${gr?`<div class="gpills">${gr}</div>`:''}
+  <div class="h2">Produtos vendidos <span>${pr.length} itens${pr.length>60?' · top 60':''}</span></div>
+  ${tbl(['#','Produto','Venda','% Loja','Peças','PM','% Mrg','Estoque loja'],rowsP||'',false,null).replace('class="tw"','class="tw t20"')}
+  <button class="btn" data-sdl="${esc(code)}" style="margin-top:12px;width:100%">Ver ${esc(code)} na aba Linhas</button>`;
+  open('#mProd')}
 function open(id){$(id).classList.add('on');$(id).querySelector('[data-close]')?.focus()}
 
 /* ---------- eventos ---------- */
 function setSort(k){st.ts={};if(k===sk())st.sd=-st.sd;else{st.sk=k;st.sd=-1}render()}
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('th[data-s],th.ds');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.click()}});
-document.addEventListener('click',e=>{const t=e.target.closest('button,tr.click,th[data-s],th.ds');if(!t)return;
+document.addEventListener('click',e=>{const vsh=e.target.closest('.vsh');if(vsh){const k=vsh.dataset.vs;if(st.vs===k)st.vd=-(st.vd||-1);else{st.vs=k;st.vd=-1}const y=scrollY;render();scrollTo(0,y);return}
+  const t=e.target.closest('button,tr.click,th[data-s],th.ds');if(!t)return;
   if(t.classList.contains('ds')){const k=t.dataset.tk,c=+t.dataset.ci,T=st.ts[k];st.ts[k]=T&&T.c===c?{c,d:-T.d}:{c,d:c===0||c===1&&k==='top20'?1:-1};const y=scrollY;render();scrollTo(0,y);return}
   if(t.dataset.s){setSort(t.dataset.s);return}
   if(t.id==='sd'){st.ts={};st.sd=-st.sd;render();return}
@@ -600,13 +664,16 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,tr.click,
   if(t.dataset.shp){st.shp=t.dataset.shp==='top'?'':t.dataset.shp;const y=scrollY;render();scrollTo(0,y);return}
   if(t.dataset.nch){st.nch=t.dataset.nch==='all'?'':t.dataset.nch;const y=scrollY;render();scrollTo(0,y);return}
   if(t.dataset.rgb){st.rgb=t.dataset.rgb;st.r='';const y=scrollY;render();scrollTo(0,y);return}
+  if(t.dataset.ngr){st.ng=t.dataset.ngr==='all'?'':t.dataset.ngr;if(st.ng&&st.ng!=='CALÇADOS')st.nch='';const y=scrollY;render();scrollTo(0,y);return}
   if(t.dataset.ngen){st.ngen=t.dataset.ngen==='all'?'':t.dataset.ngen;const y=scrollY;render();scrollTo(0,y);return}
   if(t.dataset.nd){st.nd=t.dataset.nd;const y=scrollY;render();scrollTo(0,y);return}
   if(t.dataset.sgen){st.sgen=t.dataset.sgen==='all'?'':t.dataset.sgen;const y=scrollY;render();scrollTo(0,y);return}
   if(t.dataset.td){st.td=t.dataset.td;const y=scrollY;render();scrollTo(0,y);return}
-  if(t.dataset.v){st.view=t.dataset.v;if(t.dataset.v==='lojas')st.f.loja='';render();scrollTo(0,0);if(st.view==='vivo')getLive(false).then(()=>{if(st.view==='vivo')render()});return}
+  if(t.dataset.v){st.view=t.dataset.v;if(t.dataset.v==='lojas')st.f.loja='';render();scrollTo(0,0);return}
   if(t.dataset.p&&t.classList.contains('chip')){st.per=t.dataset.p;render();if(st.per==='vivo')getLive(false).then(()=>{if(st.per==='vivo')render()});return}
   if(t.dataset.r){st.r=t.dataset.r;render();return}
+  if(t.dataset.sd!=null&&t.dataset.sd!==''){storeDet(t.dataset.sd,t.dataset.sdm||'per');return}
+  if(t.dataset.sdl){$('#mProd').classList.remove('on');st.f={loja:t.dataset.sdl,cid:'',tip:'',reg:''};st.view='vendas';render();scrollTo(0,0);return}
   if(t.dataset.l){st.f={loja:t.dataset.l,cid:'',tip:'',reg:''};st.view='vendas';render();scrollTo(0,0);return}
   if(t.dataset.p&&t.tagName==='TR'){prod(t.dataset.p);return}
   if(t.hasAttribute('data-close')){t.closest('.mod').classList.remove('on');return}
